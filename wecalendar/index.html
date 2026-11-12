@@ -1,0 +1,537 @@
+<title>WeCalendar — One calendar for everyone who matters</title>
+<style>
+  :root {
+    --bg: #F7F8FA;
+    --surface: #FFFFFF;
+    --surface-2: #F0F2F7;
+    --ink: #1A1D29;
+    --ink-soft: #565C70;
+    --ink-faint: #8A90A3;
+    --line: #E3E6EF;
+    --brand: #5B6CFF;
+    --brand-ink: #3A48D6;
+    --c-coral: #FF7A6B;
+    --c-amber: #FFB020;
+    --c-teal: #1FC8A9;
+    --c-violet: #9B7BFF;
+    --radius: 18px;
+    --maxw: 1120px;
+    --font: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0E1017;
+      --surface: #171A24;
+      --surface-2: #1F2330;
+      --ink: #EDEFF5;
+      --ink-soft: #AEB4C7;
+      --ink-faint: #767D93;
+      --line: #282D3C;
+      --brand: #7C8AFF;
+      --brand-ink: #9AA5FF;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0E1017; --surface: #171A24; --surface-2: #1F2330;
+    --ink: #EDEFF5; --ink-soft: #AEB4C7; --ink-faint: #767D93;
+    --line: #282D3C; --brand: #7C8AFF; --brand-ink: #9AA5FF;
+  }
+  :root[data-theme="light"] {
+    --bg: #F7F8FA; --surface: #FFFFFF; --surface-2: #F0F2F7;
+    --ink: #1A1D29; --ink-soft: #565C70; --ink-faint: #8A90A3;
+    --line: #E3E6EF; --brand: #5B6CFF; --brand-ink: #3A48D6;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font);
+    font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  .eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--brand-ink);
+  }
+  h1, h2, h3 { text-wrap: balance; margin: 0; letter-spacing: -0.02em; }
+  h1 { font-size: clamp(2.3rem, 5.2vw, 4rem); font-weight: 800; line-height: 1.05; }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.5rem); font-weight: 800; line-height: 1.1; }
+  h3 { font-size: 1.18rem; font-weight: 700; }
+  p { margin: 0; }
+
+  /* Header */
+  header.site {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: saturate(1.4) blur(14px);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; gap: 20px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.02em; font-size: 1.12rem; }
+  .mark {
+    width: 30px; height: 30px; border-radius: 9px; flex: none;
+    background: linear-gradient(135deg, var(--brand), var(--c-violet));
+    position: relative; box-shadow: 0 4px 14px color-mix(in srgb, var(--brand) 40%, transparent);
+  }
+  .mark::before, .mark::after {
+    content: ""; position: absolute; border-radius: 2px; background: #fff;
+  }
+  .mark::before { inset: 8px 7px auto 7px; height: 3px; opacity: .9; }
+  .mark::after { inset: 15px 7px 7px 7px; opacity: .55;
+    background:
+      linear-gradient(#fff,#fff) 0 0/5px 5px no-repeat,
+      linear-gradient(#fff,#fff) 7px 0/5px 5px no-repeat,
+      linear-gradient(#fff,#fff) 0 7px/5px 5px no-repeat; }
+  .nav-links { display: flex; gap: 22px; margin-left: 8px; }
+  .nav-links a { color: var(--ink-soft); font-size: .95rem; font-weight: 600; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  @media (max-width: 760px) { .nav-links { display: none; } }
+
+  select.lang-select {
+    font-family: var(--font); font-size: .9rem; font-weight: 600;
+    color: var(--ink); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 10px;
+    padding: 7px 10px; cursor: pointer;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: var(--font); font-weight: 700; font-size: .95rem;
+    padding: 11px 18px; border-radius: 12px; cursor: pointer; border: 1px solid transparent;
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+  }
+  .btn-primary { background: var(--brand); color: #fff; box-shadow: 0 6px 18px color-mix(in srgb, var(--brand) 38%, transparent); }
+  .btn-primary:hover { transform: translateY(-1px); }
+  .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+  .btn-ghost:hover { background: var(--surface-2); }
+  @media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }
+
+  /* Hero */
+  .hero { padding: clamp(48px, 8vw, 96px) 0 40px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } }
+  .hero p.lede { margin-top: 20px; font-size: 1.2rem; color: var(--ink-soft); max-width: 34ch; }
+  .hero-cta { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-note { margin-top: 16px; font-size: .9rem; color: var(--ink-faint); }
+
+  /* Calendar motif */
+  .cal {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+    padding: 22px; box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--ink) 45%, transparent);
+  }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .cal-title { font-weight: 800; font-size: 1.1rem; letter-spacing: -0.01em; }
+  .cal-dots { display: flex; gap: 6px; }
+  .cal-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+  .cal-weekdays, .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .cal-weekdays span { text-align: center; font-size: .72rem; font-weight: 700; color: var(--ink-faint); padding-bottom: 4px; }
+  .cal-days .d {
+    aspect-ratio: 1 / 1; border-radius: 10px; background: var(--surface-2);
+    font-size: .78rem; color: var(--ink-soft); padding: 5px 0 0 7px; position: relative; overflow: hidden;
+  }
+  .cal-days .d.sun { color: var(--c-coral); }
+  .cal-days .d .lunar { position: absolute; right: 5px; top: 5px; font-size: .56rem; color: var(--ink-faint); }
+  .cal-days .d.today { outline: 2px solid var(--brand); outline-offset: -2px; }
+  .chip { position: absolute; left: 4px; right: 4px; height: 6px; border-radius: 4px; bottom: 5px; }
+  .chip.two { bottom: 13px; }
+  .c1 { background: var(--brand); } .c2 { background: var(--c-coral); }
+  .c3 { background: var(--c-amber); } .c4 { background: var(--c-teal); }
+  .c5 { background: var(--c-violet); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 14px 18px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; font-size: .82rem; color: var(--ink-soft); font-weight: 600; }
+  .legend i { width: 10px; height: 10px; border-radius: 3px; }
+
+  /* Sections */
+  section { padding: clamp(50px, 8vw, 88px) 0; }
+  .sec-head { max-width: 42ch; margin-bottom: 40px; }
+  .sec-head p { margin-top: 14px; color: var(--ink-soft); font-size: 1.08rem; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 880px) { .features { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; }
+  .ic.b1 { background: color-mix(in srgb, var(--brand) 16%, transparent); }
+  .ic.b2 { background: color-mix(in srgb, var(--c-coral) 18%, transparent); }
+  .ic.b3 { background: color-mix(in srgb, var(--c-amber) 20%, transparent); }
+  .ic.b4 { background: color-mix(in srgb, var(--c-teal) 18%, transparent); }
+  .ic.b5 { background: color-mix(in srgb, var(--c-violet) 18%, transparent); }
+  .ic.b6 { background: color-mix(in srgb, var(--brand) 16%, transparent); }
+  .card p { color: var(--ink-soft); font-size: .97rem; }
+
+  /* Asia band */
+  .band { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .band-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  @media (max-width: 880px) { .band-grid { grid-template-columns: 1fr; gap: 32px; } }
+  .flags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .flag { display: inline-flex; align-items: center; gap: 8px; background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 999px; padding: 8px 14px; font-weight: 600; font-size: .9rem; }
+
+  /* CTA */
+  .cta {
+    text-align: center; background:
+      radial-gradient(120% 140% at 50% 0%, color-mix(in srgb, var(--brand) 22%, var(--bg)) 0%, var(--bg) 60%);
+  }
+  .cta h2 { max-width: 20ch; margin: 0 auto; }
+  .cta p { margin: 16px auto 0; color: var(--ink-soft); max-width: 44ch; }
+  .store-badges { display: flex; gap: 14px; justify-content: center; margin-top: 30px; flex-wrap: wrap; }
+  .store-badge {
+    display: inline-flex; align-items: center; gap: 11px; background: var(--ink); color: var(--bg);
+    padding: 12px 20px; border-radius: 14px; font-weight: 700;
+  }
+  .store-badge small { display: block; font-size: .68rem; font-weight: 600; opacity: .8; letter-spacing: .02em; }
+  .store-badge b { font-size: 1.05rem; letter-spacing: -0.01em; }
+
+  /* Footer */
+  footer.site { border-top: 1px solid var(--line); padding: 44px 0; color: var(--ink-soft); }
+  .foot { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: center; }
+  .foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .foot-links a { color: var(--ink-soft); font-weight: 600; font-size: .92rem; }
+  .foot-links a:hover { color: var(--ink); }
+  .foot small { color: var(--ink-faint); font-size: .85rem; }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+</style>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>WeCalendar</a>
+    <nav class="nav-links">
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#asia" data-i18n="nav.lunar">Lunar &amp; Holidays</a>
+      <a href="#get" data-i18n="nav.get">Get the app</a>
+    </nav>
+    <div class="nav-right">
+      <select class="lang-select" id="langSelect" aria-label="Language">
+        <option value="en">English</option>
+        <option value="ko">한국어</option>
+        <option value="ja">日本語</option>
+        <option value="zh">简体中文</option>
+        <option value="zh-Hant-TW">繁體中文（台灣）</option>
+        <option value="zh-Hant-HK">繁體中文（香港）</option>
+      </select>
+      <a class="btn btn-primary" href="#get" data-i18n="nav.cta">Get WeCalendar</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow" data-i18n="hero.badge">Shared calendar for groups</span>
+        <h1 data-i18n="hero.title" style="margin-top:14px;">One calendar for everyone who matters.</h1>
+        <p class="lede" data-i18n="hero.sub">Share plans with family, friends, and teams — everyone's schedule in a single view, kept in sync in real time.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#get" data-i18n="hero.cta1">Get the app</a>
+          <a class="btn btn-ghost" href="#features" data-i18n="hero.cta2">See features</a>
+        </div>
+        <p class="hero-note" data-i18n="hero.note">Free to use · Sign in with Google or Apple · 6 languages</p>
+      </div>
+
+      <div class="cal reveal" aria-hidden="true">
+        <div class="cal-head">
+          <span class="cal-title" data-i18n="demo.month">March</span>
+          <span class="cal-dots"><i style="background:var(--brand)"></i><i style="background:var(--c-coral)"></i><i style="background:var(--c-amber)"></i><i style="background:var(--c-teal)"></i></span>
+        </div>
+        <div class="cal-weekdays">
+          <span data-i18n="demo.su">S</span><span data-i18n="demo.mo">M</span><span data-i18n="demo.tu">T</span><span data-i18n="demo.we">W</span><span data-i18n="demo.th">T</span><span data-i18n="demo.fr">F</span><span data-i18n="demo.sa">S</span>
+        </div>
+        <div class="cal-days">
+          <div class="d sun">1<span class="lunar">2.2</span></div>
+          <div class="d">2<span class="chip c2"></span></div>
+          <div class="d">3</div>
+          <div class="d">4<span class="chip c1"></span></div>
+          <div class="d">5</div>
+          <div class="d">6<span class="chip c3"></span></div>
+          <div class="d">7</div>
+          <div class="d sun">8</div>
+          <div class="d">9<span class="chip c4"></span></div>
+          <div class="d">10</div>
+          <div class="d today">11<span class="chip c1 two"></span><span class="chip c2"></span></div>
+          <div class="d">12</div>
+          <div class="d">13<span class="chip c3"></span></div>
+          <div class="d">14</div>
+          <div class="d sun">15<span class="lunar">2.16</span></div>
+          <div class="d">16</div>
+          <div class="d">17<span class="chip c4"></span></div>
+          <div class="d">18</div>
+          <div class="d">19<span class="chip c5"></span></div>
+          <div class="d">20</div>
+          <div class="d">21<span class="chip c2"></span></div>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--brand)"></i><span data-i18n="demo.leg1">Me</span></span>
+          <span><i style="background:var(--c-coral)"></i><span data-i18n="demo.leg2">Family</span></span>
+          <span><i style="background:var(--c-amber)"></i><span data-i18n="demo.leg3">Work</span></span>
+          <span><i style="background:var(--c-teal)"></i><span data-i18n="demo.leg4">Book club</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow" data-i18n="feat.eyebrow">Everything in one place</span>
+        <h2 data-i18n="feat.title" style="margin-top:12px;">Plan together, without the group chat chaos.</h2>
+        <p data-i18n="feat.sub">WeCalendar brings personal and shared calendars into one clear view — so nobody double-books, and nothing gets forgotten.</p>
+      </div>
+      <div class="features">
+        <div class="card reveal"><div class="ic b1">📅</div><h3 data-i18n="f1.t">Shared group calendars</h3><p data-i18n="f1.d">Create a group, invite people with a code, and plan together. Set who can edit each event.</p></div>
+        <div class="card reveal"><div class="ic b2">🗂️</div><h3 data-i18n="f2.t">All calendars, one view</h3><p data-i18n="f2.d">Personal and group calendars merge into a single month. Color-coded, and filter what you want to see.</p></div>
+        <div class="card reveal"><div class="ic b4">⚡</div><h3 data-i18n="f3.t">Real-time sync</h3><p data-i18n="f3.d">When someone changes a plan, everyone sees it instantly — no refresh, no guesswork.</p></div>
+        <div class="card reveal"><div class="ic b3">🔁</div><h3 data-i18n="f4.t">Recurring &amp; anniversaries</h3><p data-i18n="f4.d">Daily, weekly, monthly, yearly — plus anniversaries that repeat every year.</p></div>
+        <div class="card reveal"><div class="ic b5">🔔</div><h3 data-i18n="f5.t">Smart reminders</h3><p data-i18n="f5.d">Get a push notification on time, or 10 minutes, an hour, or a day ahead.</p></div>
+        <div class="card reveal"><div class="ic b6">🔒</div><h3 data-i18n="f6.t">Yours to control</h3><p data-i18n="f6.d">Sign in with Google or Apple. Delete your account and data anytime, right from the app.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="asia" class="band">
+    <div class="wrap band-grid">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="asia.eyebrow">Built for the region</span>
+        <h2 data-i18n="asia.title" style="margin-top:12px;">Lunar dates and local holidays, done right.</h2>
+        <p style="margin-top:14px; color:var(--ink-soft); font-size:1.05rem;" data-i18n="asia.sub">See lunar dates alongside the solar calendar, set lunar anniversaries that repeat each year (leap months included), and show the public holidays for your country — substitute holidays and all.</p>
+        <div class="flags">
+          <span class="flag">🇰🇷 <span data-i18n="country.kr">South Korea</span></span>
+          <span class="flag">🇯🇵 <span data-i18n="country.jp">Japan</span></span>
+          <span class="flag">🇨🇳 <span data-i18n="country.cn">China</span></span>
+          <span class="flag">🇹🇼 <span data-i18n="country.tw">Taiwan</span></span>
+          <span class="flag">🇭🇰 <span data-i18n="country.hk">Hong Kong</span></span>
+          <span class="flag">🇺🇸 <span data-i18n="country.us">United States</span></span>
+        </div>
+      </div>
+      <div class="cal reveal" aria-hidden="true">
+        <div class="cal-head"><span class="cal-title" data-i18n="asia.card.title">Lunar New Year</span></div>
+        <div class="cal-weekdays">
+          <span data-i18n="demo.su">S</span><span data-i18n="demo.mo">M</span><span data-i18n="demo.tu">T</span><span data-i18n="demo.we">W</span><span data-i18n="demo.th">T</span><span data-i18n="demo.fr">F</span><span data-i18n="demo.sa">S</span>
+        </div>
+        <div class="cal-days">
+          <div class="d sun">26<span class="lunar">1.8</span></div>
+          <div class="d">27</div><div class="d">28</div><div class="d">29<span class="chip c3"></span></div>
+          <div class="d">30</div><div class="d">31</div>
+          <div class="d sun" style="color:var(--c-coral)">1<span class="lunar">1.14</span></div>
+          <div class="d">2</div><div class="d">3</div>
+          <div class="d today" style="color:var(--c-coral)">17<span class="lunar">설날</span><span class="chip c2"></span></div>
+          <div class="d">18<span class="chip c2"></span></div><div class="d">19<span class="chip c2"></span></div>
+          <div class="d">20</div><div class="d sun">21</div>
+        </div>
+        <div class="legend"><span><i style="background:var(--c-coral)"></i><span data-i18n="asia.card.leg">Holiday · 3-day break</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="get" class="cta">
+    <div class="wrap">
+      <h2 data-i18n="cta.title">Make one calendar you'll all actually use.</h2>
+      <p data-i18n="cta.sub">Free, private, and in your language. Available for iPhone and Android.</p>
+      <div class="store-badges">
+        <a class="store-badge" href="#" aria-label="Download on the App Store"> <span style="font-size:22px"></span><span><small data-i18n="cta.ios.small">Download on the</small><b data-i18n="cta.ios.big">App Store</b></span></a>
+        <a class="store-badge" href="#" aria-label="Get it on Google Play"><span style="font-size:22px">▶</span><span><small data-i18n="cta.and.small">Get it on</small><b data-i18n="cta.and.big">Google Play</b></span></a>
+      </div>
+      <p style="margin-top:18px; font-size:.85rem; color:var(--ink-faint);" data-i18n="cta.note">Store links coming at launch.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div>
+      <div class="brand" style="font-size:1rem;"><span class="mark" aria-hidden="true"></span>WeCalendar</div>
+      <small style="display:block; margin-top:10px;" data-i18n="foot.tagline">The shared calendar for family, friends, and groups.</small>
+    </div>
+    <div class="foot-links">
+      <a href="privacy-policy.html" data-i18n="foot.privacy">Privacy Policy</a>
+      <a href="mailto:ianpapa.support@gmail.com" data-i18n="foot.contact">Contact</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:18px;"><small data-i18n="foot.rights">© 2026 WeCalendar · IanPapa. All rights reserved.</small></div>
+</footer>
+
+<script>
+const I18N = {
+  en: {
+    "nav.features":"Features","nav.lunar":"Lunar & Holidays","nav.get":"Get the app","nav.cta":"Get WeCalendar",
+    "hero.badge":"Shared calendar for groups","hero.title":"One calendar for everyone who matters.",
+    "hero.sub":"Share plans with family, friends, and teams — everyone's schedule in a single view, kept in sync in real time.",
+    "hero.cta1":"Get the app","hero.cta2":"See features","hero.note":"Free to use · Sign in with Google or Apple · 6 languages",
+    "demo.month":"March","demo.su":"S","demo.mo":"M","demo.tu":"T","demo.we":"W","demo.th":"T","demo.fr":"F","demo.sa":"S",
+    "demo.leg1":"Me","demo.leg2":"Family","demo.leg3":"Work","demo.leg4":"Book club",
+    "feat.eyebrow":"Everything in one place","feat.title":"Plan together, without the group-chat chaos.",
+    "feat.sub":"WeCalendar brings personal and shared calendars into one clear view — so nobody double-books, and nothing gets forgotten.",
+    "f1.t":"Shared group calendars","f1.d":"Create a group, invite people with a code, and plan together. Set who can edit each event.",
+    "f2.t":"All calendars, one view","f2.d":"Personal and group calendars merge into a single month. Color-coded, and filter what you want to see.",
+    "f3.t":"Real-time sync","f3.d":"When someone changes a plan, everyone sees it instantly — no refresh, no guesswork.",
+    "f4.t":"Recurring & anniversaries","f4.d":"Daily, weekly, monthly, yearly — plus anniversaries that repeat every year.",
+    "f5.t":"Smart reminders","f5.d":"Get a push notification on time, or 10 minutes, an hour, or a day ahead.",
+    "f6.t":"Yours to control","f6.d":"Sign in with Google or Apple. Delete your account and data anytime, right from the app.",
+    "asia.eyebrow":"Built for the region","asia.title":"Lunar dates and local holidays, done right.",
+    "asia.sub":"See lunar dates alongside the solar calendar, set lunar anniversaries that repeat each year (leap months included), and show the public holidays for your country — substitute holidays and all.",
+    "asia.card.title":"Lunar New Year","asia.card.leg":"Holiday · 3-day break",
+    "country.kr":"South Korea","country.jp":"Japan","country.cn":"China","country.tw":"Taiwan","country.hk":"Hong Kong","country.us":"United States",
+    "cta.title":"Make one calendar you'll all actually use.","cta.sub":"Free, private, and in your language. Available for iPhone and Android.",
+    "cta.ios.small":"Download on the","cta.ios.big":"App Store","cta.and.small":"Get it on","cta.and.big":"Google Play","cta.note":"Store links coming at launch.",
+    "foot.tagline":"The shared calendar for family, friends, and groups.","foot.privacy":"Privacy Policy","foot.contact":"Contact","foot.rights":"© 2026 WeCalendar · IanPapa. All rights reserved."
+  },
+  ko: {
+    "nav.features":"기능","nav.lunar":"음력·공휴일","nav.get":"앱 받기","nav.cta":"위캘린더 받기",
+    "hero.badge":"그룹을 위한 공유 캘린더","hero.title":"소중한 사람들과 함께 쓰는 하나의 캘린더.",
+    "hero.sub":"가족·친구·모임의 일정을 한 화면에서 공유하고, 실시간으로 함께 맞춰보세요.",
+    "hero.cta1":"앱 받기","hero.cta2":"기능 보기","hero.note":"무료 · 구글 또는 Apple로 로그인 · 6개 언어 지원",
+    "demo.month":"3월","demo.su":"일","demo.mo":"월","demo.tu":"화","demo.we":"수","demo.th":"목","demo.fr":"금","demo.sa":"토",
+    "demo.leg1":"나","demo.leg2":"가족","demo.leg3":"직장","demo.leg4":"독서모임",
+    "feat.eyebrow":"모든 일정을 한곳에","feat.title":"단톡방을 뒤지지 않아도, 함께 계획해요.",
+    "feat.sub":"개인 캘린더와 공유 캘린더를 하나의 화면으로. 일정이 겹치지 않고, 빠뜨리는 일도 없습니다.",
+    "f1.t":"그룹 공유 캘린더","f1.d":"그룹을 만들고 초대 코드로 사람을 초대해 함께 관리하세요. 일정별 편집 권한도 설정할 수 있어요.",
+    "f2.t":"모든 캘린더를 한 화면에","f2.d":"개인·그룹 캘린더가 한 달력에 모입니다. 색상으로 구분하고, 보고 싶은 것만 골라 보세요.",
+    "f3.t":"실시간 동기화","f3.d":"누군가 일정을 바꾸면 모두에게 즉시 반영됩니다. 새로고침도, 눈치 싸움도 필요 없어요.",
+    "f4.t":"반복 일정·기념일","f4.d":"매일·매주·매월·매년 반복은 물론, 해마다 돌아오는 기념일까지.",
+    "f5.t":"똑똑한 알림","f5.d":"정시, 10분 전, 1시간 전, 하루 전 — 원하는 때 푸시 알림을 받아요.",
+    "f6.t":"내 데이터는 내 것","f6.d":"구글 또는 Apple로 로그인하고, 앱에서 언제든 계정과 데이터를 삭제할 수 있어요.",
+    "asia.eyebrow":"우리 지역에 딱 맞게","asia.title":"음력과 공휴일, 제대로 챙깁니다.",
+    "asia.sub":"양력과 함께 음력 날짜를 보고, 해마다 돌아오는 음력 기념일(윤달 포함)을 설정하고, 내 나라의 공휴일을 대체공휴일까지 표시하세요.",
+    "asia.card.title":"설날","asia.card.leg":"공휴일 · 연휴 3일",
+    "country.kr":"대한민국","country.jp":"일본","country.cn":"중국","country.tw":"대만","country.hk":"홍콩","country.us":"미국",
+    "cta.title":"모두가 실제로 쓰는 하나의 캘린더.","cta.sub":"무료, 안전하게, 내 언어로. iPhone과 Android에서 만나보세요.",
+    "cta.ios.small":"App Store에서","cta.ios.big":"다운로드","cta.and.small":"Google Play에서","cta.and.big":"받기","cta.note":"스토어 링크는 출시와 함께 제공됩니다.",
+    "foot.tagline":"가족·친구·모임을 위한 공유 캘린더.","foot.privacy":"개인정보처리방침","foot.contact":"문의","foot.rights":"© 2026 WeCalendar · IanPapa. All rights reserved."
+  },
+  ja: {
+    "nav.features":"機能","nav.lunar":"旧暦・祝日","nav.get":"アプリを入手","nav.cta":"WeCalendarを入手",
+    "hero.badge":"グループのための共有カレンダー","hero.title":"大切な人たちと、ひとつのカレンダーを。",
+    "hero.sub":"家族・友人・チームの予定を1つの画面で共有し、リアルタイムで同期。",
+    "hero.cta1":"アプリを入手","hero.cta2":"機能を見る","hero.note":"無料 · GoogleまたはAppleでログイン · 6言語対応",
+    "demo.month":"3月","demo.su":"日","demo.mo":"月","demo.tu":"火","demo.we":"水","demo.th":"木","demo.fr":"金","demo.sa":"土",
+    "demo.leg1":"自分","demo.leg2":"家族","demo.leg3":"仕事","demo.leg4":"読書会",
+    "feat.eyebrow":"すべてをひとつに","feat.title":"グループチャットを探さなくても、一緒に計画できる。",
+    "feat.sub":"個人と共有のカレンダーを1つの見やすい画面に。予定が重ならず、うっかり忘れもなくなります。",
+    "f1.t":"グループ共有カレンダー","f1.d":"グループを作り、招待コードでメンバーを招いて一緒に管理。予定ごとに編集権限も設定できます。",
+    "f2.t":"すべてのカレンダーを1画面に","f2.d":"個人とグループのカレンダーが1つの月に集約。色分けして、見たいものだけ表示できます。",
+    "f3.t":"リアルタイム同期","f3.d":"誰かが予定を変えると、全員にすぐ反映。更新も、気づかいも不要です。",
+    "f4.t":"繰り返し予定・記念日","f4.d":"毎日・毎週・毎月・毎年に加え、毎年巡ってくる記念日にも対応。",
+    "f5.t":"かしこいリマインダー","f5.d":"定刻、10分前、1時間前、1日前 — 好きなタイミングで通知が届きます。",
+    "f6.t":"あなたが管理する","f6.d":"GoogleまたはAppleでログイン。アカウントとデータはアプリからいつでも削除できます。",
+    "asia.eyebrow":"この地域のために","asia.title":"旧暦と祝日を、きちんと。",
+    "asia.sub":"新暦と並べて旧暦を表示し、毎年巡る旧暦の記念日（閏月を含む）を設定。お住まいの国の祝日を振替休日まで表示します。",
+    "asia.card.title":"旧正月","asia.card.leg":"祝日 · 3連休",
+    "country.kr":"韓国","country.jp":"日本","country.cn":"中国","country.tw":"台湾","country.hk":"香港","country.us":"アメリカ",
+    "cta.title":"みんなが本当に使う、ひとつのカレンダーを。","cta.sub":"無料・安全・あなたの言語で。iPhoneとAndroidに対応。",
+    "cta.ios.small":"ダウンロード","cta.ios.big":"App Store","cta.and.small":"手に入れよう","cta.and.big":"Google Play","cta.note":"ストアのリンクはリリース時に公開します。",
+    "foot.tagline":"家族・友人・グループのための共有カレンダー。","foot.privacy":"プライバシーポリシー","foot.contact":"お問い合わせ","foot.rights":"© 2026 WeCalendar · IanPapa. All rights reserved."
+  },
+  zh: {
+    "nav.features":"功能","nav.lunar":"农历·节假日","nav.get":"获取应用","nav.cta":"获取 WeCalendar",
+    "hero.badge":"为群组打造的共享日历","hero.title":"和重要的人，共用一个日历。",
+    "hero.sub":"与家人、朋友和团队共享日程 —— 所有人的安排尽在一屏，实时同步。",
+    "hero.cta1":"获取应用","hero.cta2":"查看功能","hero.note":"免费使用 · 用 Google 或 Apple 登录 · 支持 6 种语言",
+    "demo.month":"3月","demo.su":"日","demo.mo":"一","demo.tu":"二","demo.we":"三","demo.th":"四","demo.fr":"五","demo.sa":"六",
+    "demo.leg1":"我","demo.leg2":"家人","demo.leg3":"工作","demo.leg4":"读书会",
+    "feat.eyebrow":"一切集中于此","feat.title":"不用翻聊天记录，也能一起安排。",
+    "feat.sub":"WeCalendar 把个人日历和共享日历合并成清晰的一屏 —— 不再撞期，也不会漏掉任何事。",
+    "f1.t":"群组共享日历","f1.d":"创建群组，用邀请码邀请成员，一起管理。还能为每个日程设置谁可以编辑。",
+    "f2.t":"所有日历，一屏呈现","f2.d":"个人和群组日历合并到同一个月历，按颜色区分，想看什么自由筛选。",
+    "f3.t":"实时同步","f3.d":"有人修改日程，所有人立即看到 —— 无需刷新，不用猜。",
+    "f4.t":"重复日程·纪念日","f4.d":"每天、每周、每月、每年，还有年年如期而至的纪念日。",
+    "f5.t":"贴心提醒","f5.d":"准时、提前 10 分钟、1 小时或 1 天 —— 按你想要的时间推送通知。",
+    "f6.t":"数据由你掌控","f6.d":"用 Google 或 Apple 登录。随时在应用内删除账户和数据。",
+    "asia.eyebrow":"为本地而生","asia.title":"农历与本地节假日，做到位。",
+    "asia.sub":"在公历旁显示农历日期，设置年年重复的农历纪念日（含闰月），并显示所在国家/地区的节假日，连补假也一并呈现。",
+    "asia.card.title":"农历新年","asia.card.leg":"节假日 · 3 天连休",
+    "country.kr":"韩国","country.jp":"日本","country.cn":"中国","country.tw":"台湾","country.hk":"香港","country.us":"美国",
+    "cta.title":"打造一个大家真正会用的日历。","cta.sub":"免费、私密、用你的语言。支持 iPhone 和 Android。",
+    "cta.ios.small":"下载于","cta.ios.big":"App Store","cta.and.small":"下载于","cta.and.big":"Google Play","cta.note":"商店链接将在上线时提供。",
+    "foot.tagline":"为家人、朋友和群组打造的共享日历。","foot.privacy":"隐私政策","foot.contact":"联系我们","foot.rights":"© 2026 WeCalendar · IanPapa. 保留所有权利。"
+  },
+  "zh-Hant-TW": {
+    "nav.features":"功能","nav.lunar":"農曆·國定假日","nav.get":"取得應用程式","nav.cta":"取得 WeCalendar",
+    "hero.badge":"為群組打造的共享行事曆","hero.title":"和重要的人，共用一份行事曆。",
+    "hero.sub":"與家人、朋友和團隊共享行程 —— 所有人的安排盡在一個畫面，即時同步。",
+    "hero.cta1":"取得應用程式","hero.cta2":"查看功能","hero.note":"免費使用 · 用 Google 或 Apple 登入 · 支援 6 種語言",
+    "demo.month":"3月","demo.su":"日","demo.mo":"一","demo.tu":"二","demo.we":"三","demo.th":"四","demo.fr":"五","demo.sa":"六",
+    "demo.leg1":"我","demo.leg2":"家人","demo.leg3":"工作","demo.leg4":"讀書會",
+    "feat.eyebrow":"一切集中於此","feat.title":"不必翻聊天記錄，也能一起安排。",
+    "feat.sub":"WeCalendar 將個人行事曆與共享行事曆合併成清晰的一個畫面 —— 不再撞期，也不會漏掉任何事。",
+    "f1.t":"群組共享行事曆","f1.d":"建立群組，用邀請碼邀請成員一起管理。還能為每個行程設定誰可以編輯。",
+    "f2.t":"所有行事曆，一個畫面","f2.d":"個人與群組行事曆合併到同一個月曆，以顏色區分，想看什麼自由篩選。",
+    "f3.t":"即時同步","f3.d":"有人修改行程，所有人立即看到 —— 無需重新整理，不用猜。",
+    "f4.t":"重複行程·紀念日","f4.d":"每天、每週、每月、每年，還有年年如期而至的紀念日。",
+    "f5.t":"貼心提醒","f5.d":"準時、提前 10 分鐘、1 小時或 1 天 —— 依你想要的時間推送通知。",
+    "f6.t":"資料由你掌控","f6.d":"用 Google 或 Apple 登入。隨時在應用程式內刪除帳號與資料。",
+    "asia.eyebrow":"為在地而生","asia.title":"農曆與在地假日，做到位。",
+    "asia.sub":"在國曆旁顯示農曆日期，設定年年重複的農曆紀念日（含閏月），並顯示所在國家/地區的國定假日，連補假也一併呈現。",
+    "asia.card.title":"農曆新年","asia.card.leg":"國定假日 · 3 天連假",
+    "country.kr":"南韓","country.jp":"日本","country.cn":"中國","country.tw":"台灣","country.hk":"香港","country.us":"美國",
+    "cta.title":"打造一份大家真正會用的行事曆。","cta.sub":"免費、私密、用你的語言。支援 iPhone 與 Android。",
+    "cta.ios.small":"下載於","cta.ios.big":"App Store","cta.and.small":"下載於","cta.and.big":"Google Play","cta.note":"商店連結將於上線時提供。",
+    "foot.tagline":"為家人、朋友與群組打造的共享行事曆。","foot.privacy":"隱私權政策","foot.contact":"聯絡我們","foot.rights":"© 2026 WeCalendar · IanPapa. 保留一切權利。"
+  },
+  "zh-Hant-HK": {
+    "nav.features":"功能","nav.lunar":"農曆·公眾假期","nav.get":"取得應用程式","nav.cta":"取得 WeCalendar",
+    "hero.badge":"為群組而設的共享日曆","hero.title":"和重要的人，共用一個日曆。",
+    "hero.sub":"與家人、朋友和團隊共享行程 —— 所有人的安排盡在一個畫面，即時同步。",
+    "hero.cta1":"取得應用程式","hero.cta2":"查看功能","hero.note":"免費使用 · 用 Google 或 Apple 登入 · 支援 6 種語言",
+    "demo.month":"3月","demo.su":"日","demo.mo":"一","demo.tu":"二","demo.we":"三","demo.th":"四","demo.fr":"五","demo.sa":"六",
+    "demo.leg1":"我","demo.leg2":"家人","demo.leg3":"工作","demo.leg4":"讀書會",
+    "feat.eyebrow":"一切集中於此","feat.title":"毋須翻聊天記錄，都可以一齊安排。",
+    "feat.sub":"WeCalendar 將個人日曆與共享日曆合併成清晰嘅一個畫面 —— 唔再撞期，亦唔會漏咗任何事。",
+    "f1.t":"群組共享日曆","f1.d":"建立群組，用邀請碼邀請成員一齊管理。仲可以為每個行程設定邊個可以編輯。",
+    "f2.t":"所有日曆，一個畫面","f2.d":"個人同群組日曆合併到同一個月曆，以顏色區分，想睇咩自由篩選。",
+    "f3.t":"即時同步","f3.d":"有人修改行程，所有人即刻睇到 —— 毋須重新整理，唔使估。",
+    "f4.t":"重複行程·紀念日","f4.d":"每日、每週、每月、每年，仲有年年如期而至嘅紀念日。",
+    "f5.t":"貼心提醒","f5.d":"準時、提前 10 分鐘、1 小時或 1 日 —— 按你想要嘅時間推送通知。",
+    "f6.t":"資料由你掌控","f6.d":"用 Google 或 Apple 登入。隨時喺應用程式內刪除帳戶同資料。",
+    "asia.eyebrow":"為本地而設","asia.title":"農曆同本地假期，做到位。",
+    "asia.sub":"喺公曆旁顯示農曆日期，設定年年重複嘅農曆紀念日（含閏月），並顯示所在國家/地區嘅公眾假期，連補假都一併呈現。",
+    "asia.card.title":"農曆新年","asia.card.leg":"公眾假期 · 3 日連假",
+    "country.kr":"南韓","country.jp":"日本","country.cn":"中國","country.tw":"台灣","country.hk":"香港","country.us":"美國",
+    "cta.title":"整一個大家真正會用嘅日曆。","cta.sub":"免費、私密、用你嘅語言。支援 iPhone 同 Android。",
+    "cta.ios.small":"下載於","cta.ios.big":"App Store","cta.and.small":"下載於","cta.and.big":"Google Play","cta.note":"商店連結將於推出時提供。",
+    "foot.tagline":"為家人、朋友同群組而設嘅共享日曆。","foot.privacy":"私隱政策","foot.contact":"聯絡我們","foot.rights":"© 2026 WeCalendar · IanPapa. 保留一切權利。"
+  }
+};
+const HTML_LANG = { en:"en", ko:"ko", ja:"ja", zh:"zh-Hans", "zh-Hant-TW":"zh-Hant-TW", "zh-Hant-HK":"zh-Hant-HK" };
+
+function applyLang(code){
+  const dict = I18N[code] || I18N.en;
+  document.documentElement.setAttribute("lang", HTML_LANG[code] || "en");
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (dict[k] != null) el.textContent = dict[k];
+  });
+  try { localStorage.setItem("wc_lang", code); } catch(e){}
+  const sel = document.getElementById("langSelect"); if (sel) sel.value = code;
+}
+function initLang(){
+  let saved = null; try { saved = localStorage.getItem("wc_lang"); } catch(e){}
+  let code = saved;
+  if (!code) {
+    const n = (navigator.language || "en");
+    if (n.startsWith("ko")) code = "ko";
+    else if (n.startsWith("ja")) code = "ja";
+    else if (n === "zh-TW" || n.toLowerCase().includes("hant") && n.toLowerCase().includes("tw")) code = "zh-Hant-TW";
+    else if (n === "zh-HK" || n.toLowerCase().includes("hk")) code = "zh-Hant-HK";
+    else if (n.startsWith("zh")) code = "zh";
+    else code = "en";
+  }
+  applyLang(code);
+}
+document.getElementById("langSelect").addEventListener("change", e => applyLang(e.target.value));
+initLang();
+
+// Reveal on scroll
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
