@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeCalendar — Account & Data Deletion</title>
+<style>
+  :root{
+    --bg:#F7F8FA; --surface:#FFFFFF; --ink:#1A1D29; --ink-soft:#565C70; --ink-faint:#8A90A3;
+    --line:#E3E6EF; --brand:#5B6CFF; --brand-ink:#3A48D6; --violet:#9B7BFF;
+    --maxw:760px;
+    --font:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Noto Sans JP","Noto Sans SC","Noto Sans TC",sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#0E1017;--surface:#171A24;--ink:#EDEFF5;--ink-soft:#AEB4C7;--ink-faint:#767D93;--line:#282D3C;--brand:#7C8AFF;--brand-ink:#9AA5FF;}
+  }
+  :root[data-theme="dark"]{--bg:#0E1017;--surface:#171A24;--ink:#EDEFF5;--ink-soft:#AEB4C7;--ink-faint:#767D93;--line:#282D3C;--brand:#7C8AFF;--brand-ink:#9AA5FF;}
+  :root[data-theme="light"]{--bg:#F7F8FA;--surface:#FFFFFF;--ink:#1A1D29;--ink-soft:#565C70;--ink-faint:#8A90A3;--line:#E3E6EF;--brand:#5B6CFF;--brand-ink:#3A48D6;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;}
+  a{color:var(--brand-ink);text-decoration:none;} a:hover{text-decoration:underline;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  header.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+  .bar-in{display:flex;align-items:center;gap:14px;height:60px;}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.02em;}
+  .mark{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--violet));flex:none;}
+  .spacer{margin-left:auto;}
+  select.lang{font-family:var(--font);font-size:.88rem;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 10px;cursor:pointer;}
+  main{padding:48px 0 80px;}
+  h1{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:800;letter-spacing:-.025em;margin:0 0 8px;text-wrap:balance;}
+  .lead{color:var(--ink-soft);font-size:1.05rem;margin:0 0 36px;padding-bottom:28px;border-bottom:1px solid var(--line);}
+  section.s{margin:0 0 34px;}
+  h2{font-size:1.25rem;font-weight:700;letter-spacing:-.01em;margin:0 0 12px;display:flex;gap:12px;align-items:baseline;}
+  h2 .n{color:var(--brand-ink);font-variant-numeric:tabular-nums;font-size:.95rem;font-weight:700;min-width:1.6em;}
+  .s :where(p){margin:0 0 12px;color:var(--ink);}
+  .s :where(ul,ol){margin:0 0 12px;padding-left:1.25em;color:var(--ink);}
+  .s :where(li){margin:0 0 7px;}
+  .s :where(strong){font-weight:700;}
+  .email{display:inline-block;margin-top:4px;font-weight:700;}
+  footer.ft{border-top:1px solid var(--line);padding:28px 0;color:var(--ink-faint);font-size:.9rem;}
+  footer.ft a{color:var(--ink-soft);font-weight:600;}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>WeCalendar</a>
+    <div class="spacer"></div>
+    <select class="lang" id="langSelect" aria-label="Language">
+      <option value="en">English</option>
+      <option value="ko">한국어</option>
+      <option value="ja">日本語</option>
+      <option value="zh">简体中文</option>
+      <option value="zh-Hant-TW">繁體中文（台灣）</option>
+      <option value="zh-Hant-HK">繁體中文（香港）</option>
+    </select>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1 data-i18n="title">Account &amp; Data Deletion</h1>
+    <p class="lead" data-i18n-html="lead"></p>
+
+    <section class="s"><h2><span class="n">1</span><span data-i18n="s1h">Delete in the app</span></h2><div data-i18n-html="s1b"></div></section>
+    <section class="s"><h2><span class="n">2</span><span data-i18n="s2h">Request deletion without the app</span></h2><div data-i18n-html="s2b"></div></section>
+    <section class="s"><h2><span class="n">3</span><span data-i18n="s3h">What is deleted</span></h2><div data-i18n-html="s3b"></div></section>
+  </div>
+</main>
+
+<footer class="ft">
+  <div class="wrap"><a href="index.html" data-i18n="backHome">← Back to WeCalendar</a></div>
+</footer>
+
+<script>
+const C="ianpapa.support@gmail.com";
+const I18N={
+  en:{
+    title:"Account & Data Deletion",
+    lead:`This page explains how to delete your WeCalendar account and associated data. The app signs you in with Google or Apple.`,
+    s1h:"Delete in the app",
+    s1b:`<p>The fastest way is inside the app:</p>
+      <ol><li>Open WeCalendar and sign in.</li><li>Go to <strong>Profile</strong>.</li><li>Tap <strong>Delete account</strong> and confirm.</li></ol>
+      <p>Your account and data are deleted immediately on the server.</p>`,
+    s2h:"Request deletion without the app",
+    s2b:`<p>If you can no longer access the app, email us from the address linked to your account and we will delete your account and data within 30 days:</p>
+      <a class="email" href="mailto:${C}?subject=Account%20deletion%20request">${C}</a>`,
+    s3h:"What is deleted",
+    s3b:`<ul>
+      <li>Your profile (nickname, photo) and public profile.</li>
+      <li>Your personal calendar and <strong>groups you own, including all their events — permanently and irreversibly.</strong></li>
+      <li>Your device push tokens and your sign-in (authentication) account.</li>
+      </ul>
+      <p>Content you added to groups owned by other people may remain in those groups. Backups and logs may persist for a limited period until overwritten.</p>`,
+    backHome:"← Back to WeCalendar"
+  },
+  ko:{
+    title:"계정 및 데이터 삭제",
+    lead:`이 페이지는 WeCalendar 계정과 관련 데이터를 삭제하는 방법을 안내합니다. 이 앱은 Google 또는 Apple 계정으로 로그인합니다.`,
+    s1h:"앱에서 삭제",
+    s1b:`<p>가장 빠른 방법은 앱 안에서 삭제하는 것입니다:</p>
+      <ol><li>WeCalendar를 열고 로그인합니다.</li><li><strong>프로필</strong>로 이동합니다.</li><li><strong>계정 삭제</strong>를 누르고 확인합니다.</li></ol>
+      <p>계정과 데이터가 서버에서 즉시 삭제됩니다.</p>`,
+    s2h:"앱 없이 삭제 요청",
+    s2b:`<p>앱에 더 이상 접근할 수 없다면, 계정에 연결된 이메일 주소로 아래로 메일을 보내주세요. 30일 이내에 계정과 데이터를 삭제합니다:</p>
+      <a class="email" href="mailto:${C}?subject=Account%20deletion%20request">${C}</a>`,
+    s3h:"삭제되는 데이터",
+    s3b:`<ul>
+      <li>프로필(닉네임·사진) 및 공개 프로필</li>
+      <li>개인 캘린더와 <strong>내가 소유한 그룹 및 그 안의 모든 일정 — 영구적으로, 복구 불가하게 삭제</strong></li>
+      <li>기기 푸시 토큰 및 로그인(인증) 계정</li>
+      </ul>
+      <p>다른 사람이 소유한 그룹에 내가 추가한 콘텐츠는 해당 그룹에 남을 수 있습니다. 백업과 로그는 덮어쓰기 전까지 제한된 기간 보관될 수 있습니다.</p>`,
+    backHome:"← WeCalendar로 돌아가기"
+  },
+  ja:{
+    title:"アカウントとデータの削除",
+    lead:`このページでは、WeCalendar のアカウントと関連データを削除する方法を説明します。本アプリは Google または Apple でログインします。`,
+    s1h:"アプリ内で削除",
+    s1b:`<p>最も早い方法はアプリ内での削除です:</p>
+      <ol><li>WeCalendar を開いてログインします。</li><li><strong>プロフィール</strong>に移動します。</li><li><strong>アカウント削除</strong>をタップして確認します。</li></ol>
+      <p>アカウントとデータはサーバー上で直ちに削除されます。</p>`,
+    s2h:"アプリなしで削除を依頼",
+    s2b:`<p>アプリにアクセスできない場合は、アカウントに紐づくメールアドレスから下記へご連絡ください。30日以内にアカウントとデータを削除します:</p>
+      <a class="email" href="mailto:${C}?subject=Account%20deletion%20request">${C}</a>`,
+    s3h:"削除される内容",
+    s3b:`<ul>
+      <li>プロフィール（ニックネーム・写真）および公開プロフィール</li>
+      <li>個人カレンダーと<strong>ご自身が所有するグループおよびその中のすべての予定 — 完全かつ復元不可に削除</strong></li>
+      <li>端末のプッシュトークンおよびログイン（認証）アカウント</li>
+      </ul>
+      <p>他の人が所有するグループに追加したコンテンツは、そのグループに残る場合があります。バックアップとログは上書きされるまで一定期間保持されることがあります。</p>`,
+    backHome:"← WeCalendar に戻る"
+  },
+  zh:{
+    title:"账户与数据删除",
+    lead:`本页说明如何删除您的 WeCalendar 账户及相关数据。本应用通过 Google 或 Apple 登录。`,
+    s1h:"在应用内删除",
+    s1b:`<p>最快的方式是在应用内删除:</p>
+      <ol><li>打开 WeCalendar 并登录。</li><li>进入<strong>个人资料</strong>。</li><li>点按<strong>删除账户</strong>并确认。</li></ol>
+      <p>您的账户与数据会在服务器上立即删除。</p>`,
+    s2h:"无需应用也可申请删除",
+    s2b:`<p>如果您无法再访问应用，请使用与账户绑定的邮箱向下方地址发送邮件，我们将在 30 天内删除您的账户与数据:</p>
+      <a class="email" href="mailto:${C}?subject=Account%20deletion%20request">${C}</a>`,
+    s3h:"将删除的数据",
+    s3b:`<ul>
+      <li>个人资料（昵称、头像）及公开资料</li>
+      <li>个人日历，以及<strong>您拥有的群组及其中所有日程——永久且不可恢复地删除</strong></li>
+      <li>设备推送令牌及登录（身份验证）账户</li>
+      </ul>
+      <p>您添加到他人拥有的群组中的内容可能会保留在该群组内。备份与日志在被覆盖前可能保留有限的一段时间。</p>`,
+    backHome:"← 返回 WeCalendar"
+  },
+  "zh-Hant-TW":{
+    title:"帳戶與資料刪除",
+    lead:`本頁說明如何刪除您的 WeCalendar 帳戶及相關資料。本應用程式透過 Google 或 Apple 登入。`,
+    s1h:"在應用程式內刪除",
+    s1b:`<p>最快的方式是在應用程式內刪除:</p>
+      <ol><li>開啟 WeCalendar 並登入。</li><li>前往<strong>個人檔案</strong>。</li><li>點按<strong>刪除帳戶</strong>並確認。</li></ol>
+      <p>您的帳戶與資料會在伺服器上立即刪除。</p>`,
+    s2h:"無需應用程式也可申請刪除",
+    s2b:`<p>若您無法再存取應用程式，請使用與帳戶綁定的電子郵件向下方地址來信，我們將於 30 天內刪除您的帳戶與資料:</p>
+      <a class="email" href="mailto:${C}?subject=Account%20deletion%20request">${C}</a>`,
+    s3h:"將刪除的資料",
+    s3b:`<ul>
+      <li>個人檔案（暱稱、相片）及公開檔案</li>
+      <li>個人行事曆，以及<strong>您擁有的群組及其中所有行程——永久且無法復原地刪除</strong></li>
+      <li>裝置推播權杖及登入（驗證）帳戶</li>
+      </ul>
+      <p>您新增到他人擁有之群組中的內容，可能會保留在該群組內。備份與記錄在被覆寫前可能保留有限的一段時間。</p>`,
+    backHome:"← 返回 WeCalendar"
+  },
+  "zh-Hant-HK":{
+    title:"帳戶與資料刪除",
+    lead:`本頁說明如何刪除你的 WeCalendar 帳戶及相關資料。本應用程式透過 Google 或 Apple 登入。`,
+    s1h:"喺應用程式內刪除",
+    s1b:`<p>最快嘅方法係喺應用程式內刪除:</p>
+      <ol><li>開啟 WeCalendar 並登入。</li><li>前往<strong>個人檔案</strong>。</li><li>㩒<strong>刪除帳戶</strong>並確認。</li></ol>
+      <p>你嘅帳戶與資料會喺伺服器上即時刪除。</p>`,
+    s2h:"唔使應用程式都可以申請刪除",
+    s2b:`<p>如果你無法再存取應用程式，請用同帳戶綁定嘅電郵向下面地址來信，我哋會喺 30 日內刪除你嘅帳戶與資料:</p>
+      <a class="email" href="mailto:${C}?subject=Account%20deletion%20request">${C}</a>`,
+    s3h:"會刪除嘅資料",
+    s3b:`<ul>
+      <li>個人檔案（暱稱、相片）及公開檔案</li>
+      <li>個人日曆，以及<strong>你擁有嘅群組及其中所有行程——永久且無法復原咁刪除</strong></li>
+      <li>裝置推播權杖及登入（驗證）帳戶</li>
+      </ul>
+      <p>你加入到其他人擁有嘅群組入面嘅內容，可能會保留喺嗰個群組。備份與記錄喺被覆寫之前可能保留有限嘅一段時間。</p>`,
+    backHome:"← 返回 WeCalendar"
+  }
+};
+const HTML_LANG={en:"en",ko:"ko",ja:"ja",zh:"zh-Hans","zh-Hant-TW":"zh-Hant-TW","zh-Hant-HK":"zh-Hant-HK"};
+function applyLang(code){
+  const d=I18N[code]||I18N.en;
+  document.documentElement.setAttribute("lang",HTML_LANG[code]||"en");
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.getAttribute("data-i18n"); if(d[k]!=null) el.textContent=d[k];});
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{const k=el.getAttribute("data-i18n-html"); if(d[k]!=null) el.innerHTML=d[k];});
+  document.title="WeCalendar — "+(d.title||"Account & Data Deletion");
+  try{localStorage.setItem("wc_lang",code);}catch(e){}
+  const s=document.getElementById("langSelect"); if(s) s.value=code;
+}
+function initLang(){
+  let saved=null; try{saved=localStorage.getItem("wc_lang");}catch(e){}
+  let code=saved;
+  if(!code){
+    const n=(navigator.language||"en");
+    if(n.startsWith("ko"))code="ko";
+    else if(n.startsWith("ja"))code="ja";
+    else if(n==="zh-TW"||(n.toLowerCase().includes("hant")&&n.toLowerCase().includes("tw")))code="zh-Hant-TW";
+    else if(n==="zh-HK"||n.toLowerCase().includes("hk"))code="zh-Hant-HK";
+    else if(n.startsWith("zh"))code="zh";
+    else code="en";
+  }
+  applyLang(code);
+}
+document.getElementById("langSelect").addEventListener("change",e=>applyLang(e.target.value));
+initLang();
+</script>
+</body>
+</html>
