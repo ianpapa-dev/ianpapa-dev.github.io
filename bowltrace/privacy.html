@@ -13,16 +13,6 @@
     line-height: 1.7; margin: 0; padding: 0;
     color: #1a1a1a; background: #ffffff;
   }
-  @media (prefers-color-scheme: dark) {
-    body { color: #e6e6e6; background: #121212; }
-    a { color: #6ba8ff; }
-    .meta { color: #9a9a9a; }
-    h1, h2 { border-color: #2a2a2a; }
-    table, th, td { border-color: #2a2a2a; }
-    th { background: #1c1c1c; }
-    .lang button { border-color: #2a2a2a; color: #bbb; }
-    .lang button.on { background: #1e4dd8; color: #fff; border-color: #1e4dd8; }
-  }
   .wrap { max-width: 760px; margin: 0 auto; padding: 24px 20px 64px; }
   .lang { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 8px; }
   .lang button {
@@ -43,6 +33,17 @@
   th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left;
            vertical-align: top; }
   th { background: #f5f5f5; }
+  /* 다크 모드 — 기본 규칙 뒤에 두어야 같은 우선순위에서 덮어쓴다 */
+  @media (prefers-color-scheme: dark) {
+    body { color: #e6e6e6; background: #121212; }
+    a { color: #6ba8ff; }
+    .meta { color: #9a9a9a; }
+    h1, h2 { border-color: #2a2a2a; }
+    table, th, td { border-color: #2a2a2a; }
+    th { background: #1c1c1c; }
+    .lang button { border-color: #2a2a2a; color: #bbb; }
+    .lang button.on { background: #1e4dd8; color: #fff; border-color: #1e4dd8; }
+  }
   [data-lang] { display: none; }
   [data-lang].on { display: block; }
 </style>
@@ -58,7 +59,7 @@
   <!-- 한국어 -->
   <div data-lang="ko" class="on">
     <h1>개인정보처리방침</h1>
-    <p class="meta">BowlTrace · 시행일: 2026년 7월 20일 · 최종 개정: 2026년 11월 2일</p>
+    <p class="meta">BowlTrace · 시행일: 2026년 7월 20일 · 최종 개정: 2026년 11월 21일</p>
     <p>IanPapa(이하 "개발자")는 BowlTrace(이하 "앱")를 이용하는 사용자의
     개인정보를 중요하게 생각하며, 관련 법령을 준수합니다. 본 방침은 앱이
     어떤 정보를 어떻게 처리하는지 설명합니다.</p>
@@ -96,17 +97,22 @@
       <tr><td>Google Firebase Crashlytics</td>
           <td>비정상 종료(크래시) 진단 정보, 기기 상태</td>
           <td>오류 진단 및 안정성 개선</td></tr>
-      <tr><td>Google AdMob</td>
-          <td>광고 식별자, IP, 기기·앱 정보</td>
+      <tr><td>Google Firebase Remote Config</td>
+          <td>앱 인스턴스 식별자, 기기·앱 버전 정보</td>
+          <td>기능·광고 표시 여부 원격 설정</td></tr>
+      <tr><td>Unity LevelPlay(ironSource) · Unity Ads</td>
+          <td>광고 식별자(iOS IDFA·Android 광고 ID, 동의 시), IP, 기기·앱
+          정보, 광고 노출·클릭 정보</td>
           <td>광고 게재 및 측정</td></tr>
     </table>
     <p><strong>볼링 영상과 분석 데이터는 위 광고·분석 서비스에 절대
-    전달되지 않습니다.</strong></p>
+    전달되지 않습니다.</strong> 광고는 앱 설정에 따라 표시되지 않을 수
+    있으며, 표시되지 않는 동안에도 광고 SDK는 앱에 포함되어 있습니다.</p>
     <ul>
       <li>Google 개인정보처리방침:
         <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
-      <li>AdMob 파트너 목록:
-        <a href="https://support.google.com/admob/answer/9012903">support.google.com/admob/answer/9012903</a></li>
+      <li>Unity 개인정보처리방침(LevelPlay·Unity Ads):
+        <a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></li>
     </ul>
     <h2>4. 레인 인식 개선 데이터 수집 (선택 — 동의 시에만)</h2>
     <p>레인 자동 인식 정확도 개선(알고리즘·모델 학습)을 위해, 사용자가
@@ -135,10 +141,12 @@
           있습니다.</td></tr>
     </table>
     <h2>5. 광고 및 동의</h2>
-    <p>앱은 Google의 사용자 메시징 플랫폼(UMP)을 통해 지역 법령에 따라
-    광고 동의를 요청합니다. 사용자는 언제든 기기 설정(iOS: 설정 &gt;
-    개인정보 보호 및 보안 &gt; 추적)에서 추적 허용 여부를 변경할 수
-    있습니다.</p>
+    <p>iOS에서는 앱 추적 투명성(ATT) 권한을 요청하며, 허용한 경우에만
+    광고 식별자가 맞춤형 광고에 사용됩니다. EU·영국·스위스 사용자에게는
+    맞춤형 광고를 제공하지 않으며 비맞춤형 광고만 표시됩니다. 사용자는
+    언제든 기기 설정에서 변경할 수 있습니다 — iOS: 설정 &gt; 개인정보 보호
+    및 보안 &gt; 추적, Android: 설정 &gt; Google &gt; 광고에서 광고 ID
+    재설정 또는 삭제.</p>
     <h2>6. 아동의 개인정보</h2>
     <p>앱은 만 14세 미만 아동을 주 대상으로 하지 않으며, 아동의 개인정보를
     고의로 수집하지 않습니다.</p>
@@ -157,7 +165,7 @@
   <!-- English -->
   <div data-lang="en">
     <h1>Privacy Policy</h1>
-    <p class="meta">BowlTrace · Effective date: July 20, 2026 · Last revised: November 2, 2026</p>
+    <p class="meta">BowlTrace · Effective date: July 20, 2026 · Last revised: November 21, 2026</p>
     <p>IanPapa (the "Developer") values the privacy of users of BowlTrace
     (the "App") and complies with applicable laws. This policy explains what
     information the App handles and how.</p>
@@ -196,17 +204,23 @@
       <tr><td>Google Firebase Crashlytics</td>
           <td>Crash diagnostics, device state</td>
           <td>Error diagnosis and stability improvement</td></tr>
-      <tr><td>Google AdMob</td>
-          <td>Advertising identifier, IP, device/app info</td>
+      <tr><td>Google Firebase Remote Config</td>
+          <td>App instance identifier, device/app version info</td>
+          <td>Remote configuration of features and ad display</td></tr>
+      <tr><td>Unity LevelPlay (ironSource) · Unity Ads</td>
+          <td>Advertising identifier (iOS IDFA / Android advertising ID, with
+          consent), IP, device/app info, ad impression and click data</td>
           <td>Ad serving and measurement</td></tr>
     </table>
     <p><strong>Bowling videos and analysis data are never shared with the
-    advertising or analytics services above.</strong></p>
+    advertising or analytics services above.</strong> Ads may not be shown
+    depending on app configuration; the advertising SDK remains part of the
+    App even while ads are not displayed.</p>
     <ul>
       <li>Google Privacy Policy:
         <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
-      <li>AdMob partners:
-        <a href="https://support.google.com/admob/answer/9012903">support.google.com/admob/answer/9012903</a></li>
+      <li>Unity Privacy Policy (LevelPlay · Unity Ads):
+        <a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></li>
     </ul>
     <h2>4. Lane detection improvement data (optional — only with consent)</h2>
     <p>Only if you explicitly opt in, the App collects the data below to
@@ -240,10 +254,13 @@
           below.</td></tr>
     </table>
     <h2>5. Advertising and consent</h2>
-    <p>The App requests advertising consent in accordance with regional laws
-    via Google's User Messaging Platform (UMP). You can change tracking
-    permission at any time in device settings (iOS: Settings &gt; Privacy &amp;
-    Security &gt; Tracking).</p>
+    <p>On iOS the App asks for App Tracking Transparency (ATT) permission;
+    the advertising identifier is used for personalized ads only if you
+    allow it. Users in the EU, UK and Switzerland are not served
+    personalized ads; only non-personalized ads are shown. You can change
+    this at any time in device settings — iOS: Settings &gt; Privacy &amp;
+    Security &gt; Tracking; Android: Settings &gt; Google &gt; Ads to reset or
+    delete your advertising ID.</p>
     <h2>6. Children's privacy</h2>
     <p>The App is not primarily directed at children under 14 and does not
     knowingly collect personal information from children.</p>
@@ -262,7 +279,7 @@
   <!-- 日本語 -->
   <div data-lang="ja">
     <h1>プライバシーポリシー</h1>
-    <p class="meta">BowlTrace · 施行日: 2026年7月20日 · 最終改定: 2026年11月2日</p>
+    <p class="meta">BowlTrace · 施行日: 2026年7月20日 · 最終改定: 2026年11月21日</p>
     <p>IanPapa（以下「開発者」）は、BowlTrace（以下「アプリ」）を利用する
     ユーザーのプライバシーを重視し、関連法令を遵守します。本ポリシーは、
     アプリがどのような情報をどのように取り扱うかを説明します。</p>
@@ -301,17 +318,23 @@
       <tr><td>Google Firebase Crashlytics</td>
           <td>クラッシュ診断情報、端末状態</td>
           <td>エラー診断および安定性の改善</td></tr>
-      <tr><td>Google AdMob</td>
-          <td>広告識別子、IP、端末・アプリ情報</td>
+      <tr><td>Google Firebase Remote Config</td>
+          <td>アプリインスタンス識別子、端末・アプリバージョン情報</td>
+          <td>機能・広告表示のリモート設定</td></tr>
+      <tr><td>Unity LevelPlay（ironSource）· Unity Ads</td>
+          <td>広告識別子（iOS IDFA・Android 広告 ID、同意時）、IP、端末・
+          アプリ情報、広告の表示・クリック情報</td>
           <td>広告配信および測定</td></tr>
     </table>
     <p><strong>ボウリング動画と分析データが、上記の広告・分析サービスに
-    共有されることは一切ありません。</strong></p>
+    共有されることは一切ありません。</strong>広告はアプリの設定により
+    表示されない場合がありますが、その間も広告 SDK はアプリに含まれて
+    います。</p>
     <ul>
       <li>Google プライバシーポリシー:
         <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
-      <li>AdMob パートナー一覧:
-        <a href="https://support.google.com/admob/answer/9012903">support.google.com/admob/answer/9012903</a></li>
+      <li>Unity プライバシーポリシー（LevelPlay・Unity Ads）:
+        <a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></li>
     </ul>
     <h2>4. レーン認識改善データの収集（任意 — 同意時のみ）</h2>
     <p>レーン自動認識の精度改善（アルゴリズム・モデル学習）のため、
@@ -341,10 +364,12 @@
           依頼できます。</td></tr>
     </table>
     <h2>5. 広告と同意</h2>
-    <p>アプリは Google のユーザーメッセージングプラットフォーム（UMP）を
-    通じて、地域の法令に従い広告の同意を求めます。ユーザーはいつでも端末の
-    設定（iOS: 設定 &gt; プライバシーとセキュリティ &gt; トラッキング）で
-    トラッキングの許可を変更できます。</p>
+    <p>iOS ではアプリのトラッキング透明性（ATT）の許可を求め、許可した
+    場合にのみ広告識別子がパーソナライズ広告に使用されます。EU・英国・
+    スイスのユーザーにはパーソナライズ広告を提供せず、非パーソナライズ
+    広告のみ表示します。設定はいつでも端末で変更できます — iOS: 設定 &gt;
+    プライバシーとセキュリティ &gt; トラッキング、Android: 設定 &gt;
+    Google &gt; 広告で広告 ID のリセットまたは削除。</p>
     <h2>6. 子どものプライバシー</h2>
     <p>アプリは14歳未満の子どもを主な対象とせず、子どもの個人情報を故意に
     収集しません。</p>
