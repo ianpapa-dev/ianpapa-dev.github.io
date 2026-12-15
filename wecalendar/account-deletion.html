@@ -53,6 +53,9 @@
       <option value="zh">简体中文</option>
       <option value="zh-Hant-TW">繁體中文（台灣）</option>
       <option value="zh-Hant-HK">繁體中文（香港）</option>
+      <option value="de">Deutsch</option>
+      <option value="fr">Français</option>
+      <option value="pt-BR">Português (Brasil)</option>
     </select>
   </div>
 </header>
@@ -188,9 +191,66 @@ const I18N={
       </ul>
       <p>你加入到其他人擁有嘅群組入面嘅內容，可能會保留喺嗰個群組。備份與記錄喺被覆寫之前可能保留有限嘅一段時間。</p>`,
     backHome:"← 返回 WeCalendar"
+  },
+  de:{
+    title:"Konto- und Datenlöschung",
+    lead:`Auf dieser Seite erfahren Sie, wie Sie Ihr WeCalendar-Konto und die zugehörigen Daten löschen. Die Anmeldung in der App erfolgt mit Google oder Apple.`,
+    s1h:"In der App löschen",
+    s1b:`<p>Am schnellsten geht es direkt in der App:</p>
+      <ol><li>Öffnen Sie WeCalendar und melden Sie sich an.</li><li>Gehen Sie zu <strong>Profil</strong>.</li><li>Tippen Sie auf <strong>Konto löschen</strong> und bestätigen Sie.</li></ol>
+      <p>Ihr Konto und Ihre Daten werden sofort auf dem Server gelöscht.</p>`,
+    s2h:"Löschung ohne die App anfordern",
+    s2b:`<p>Wenn Sie keinen Zugriff mehr auf die App haben, schreiben Sie uns von der mit Ihrem Konto verknüpften E-Mail-Adresse. Wir löschen Ihr Konto und Ihre Daten innerhalb von 30 Tagen:</p>
+      <a class="email" href="mailto:${C}?subject=Account%20deletion%20request">${C}</a>`,
+    s3h:"Was gelöscht wird",
+    s3b:`<ul>
+      <li>Ihr Profil (Spitzname, Foto) und Ihr öffentliches Profil.</li>
+      <li>Ihr persönlicher Kalender und <strong>Gruppen, die Ihnen gehören, einschließlich aller ihrer Termine — dauerhaft und unwiderruflich.</strong></li>
+      <li>Die Push-Tokens Ihrer Geräte und Ihr Anmeldekonto (Authentifizierung).</li>
+      </ul>
+      <p>Inhalte, die Sie Gruppen anderer Personen hinzugefügt haben, können in diesen Gruppen verbleiben. Sicherungen und Protokolle können für begrenzte Zeit bestehen bleiben, bis sie überschrieben werden.</p>`,
+    backHome:"← Zurück zu WeCalendar"
+  },
+  fr:{
+    title:"Suppression du compte et des données",
+    lead:`Cette page explique comment supprimer votre compte WeCalendar et les données associées. L'application vous connecte avec Google ou Apple.`,
+    s1h:"Supprimer dans l'application",
+    s1b:`<p>Le plus rapide est de passer par l'application :</p>
+      <ol><li>Ouvrez WeCalendar et connectez-vous.</li><li>Allez dans <strong>Profil</strong>.</li><li>Touchez <strong>Supprimer le compte</strong> et confirmez.</li></ol>
+      <p>Votre compte et vos données sont supprimés immédiatement du serveur.</p>`,
+    s2h:"Demander la suppression sans l'application",
+    s2b:`<p>Si vous n'avez plus accès à l'application, écrivez-nous depuis l'adresse e-mail associée à votre compte. Nous supprimerons votre compte et vos données sous 30 jours :</p>
+      <a class="email" href="mailto:${C}?subject=Account%20deletion%20request">${C}</a>`,
+    s3h:"Ce qui est supprimé",
+    s3b:`<ul>
+      <li>Votre profil (pseudonyme, photo) et votre profil public.</li>
+      <li>Votre calendrier personnel et <strong>les groupes dont vous êtes propriétaire, avec tous leurs événements — définitivement et de manière irréversible.</strong></li>
+      <li>Les jetons push de vos appareils et votre compte de connexion (authentification).</li>
+      </ul>
+      <p>Le contenu que vous avez ajouté aux groupes appartenant à d'autres personnes peut rester dans ces groupes. Les sauvegardes et journaux peuvent subsister pendant une durée limitée jusqu'à leur écrasement.</p>`,
+    backHome:"← Retour à WeCalendar"
+  },
+  "pt-BR":{
+    title:"Exclusão de conta e dados",
+    lead:`Esta página explica como excluir sua conta do WeCalendar e os dados associados. O app faz login com Google ou Apple.`,
+    s1h:"Excluir pelo app",
+    s1b:`<p>O jeito mais rápido é pelo próprio app:</p>
+      <ol><li>Abra o WeCalendar e faça login.</li><li>Vá em <strong>Perfil</strong>.</li><li>Toque em <strong>Excluir conta</strong> e confirme.</li></ol>
+      <p>Sua conta e seus dados são excluídos imediatamente do servidor.</p>`,
+    s2h:"Solicitar exclusão sem o app",
+    s2b:`<p>Se você não tem mais acesso ao app, envie um e-mail a partir do endereço vinculado à sua conta. Excluiremos sua conta e seus dados em até 30 dias:</p>
+      <a class="email" href="mailto:${C}?subject=Account%20deletion%20request">${C}</a>`,
+    s3h:"O que é excluído",
+    s3b:`<ul>
+      <li>Seu perfil (apelido, foto) e seu perfil público.</li>
+      <li>Seu calendário pessoal e <strong>os grupos dos quais você é proprietário, com todos os seus eventos — de forma permanente e irreversível.</strong></li>
+      <li>Os tokens push dos seus dispositivos e sua conta de login (autenticação).</li>
+      </ul>
+      <p>O conteúdo que você adicionou a grupos de outras pessoas pode permanecer nesses grupos. Backups e logs podem persistir por um período limitado até serem sobrescritos.</p>`,
+    backHome:"← Voltar ao WeCalendar"
   }
 };
-const HTML_LANG={en:"en",ko:"ko",ja:"ja",zh:"zh-Hans","zh-Hant-TW":"zh-Hant-TW","zh-Hant-HK":"zh-Hant-HK"};
+const HTML_LANG={en:"en",ko:"ko",ja:"ja",zh:"zh-Hans","zh-Hant-TW":"zh-Hant-TW","zh-Hant-HK":"zh-Hant-HK", de:"de", fr:"fr", "pt-BR":"pt-BR"};
 function applyLang(code){
   const d=I18N[code]||I18N.en;
   document.documentElement.setAttribute("lang",HTML_LANG[code]||"en");
@@ -210,6 +270,9 @@ function initLang(){
     else if(n==="zh-TW"||(n.toLowerCase().includes("hant")&&n.toLowerCase().includes("tw")))code="zh-Hant-TW";
     else if(n==="zh-HK"||n.toLowerCase().includes("hk"))code="zh-Hant-HK";
     else if(n.startsWith("zh"))code="zh";
+    else if(n.startsWith("de"))code="de";
+    else if(n.startsWith("fr"))code="fr";
+    else if(n.startsWith("pt"))code="pt-BR";
     else code="en";
   }
   applyLang(code);

@@ -47,6 +47,9 @@
       <option value="zh">简体中文</option>
       <option value="zh-Hant-TW">繁體中文（台灣）</option>
       <option value="zh-Hant-HK">繁體中文（香港）</option>
+      <option value="de">Deutsch</option>
+      <option value="fr">Français</option>
+      <option value="pt-BR">Português (Brasil)</option>
     </select>
   </div>
 </header>
@@ -447,9 +450,192 @@ const I18N = {
     s12h:"聯絡我們",
     s12b:`<p>如對本私隱政策或您的資料有任何疑問，請透過 <a href="mailto:${C}">${C}</a> 與我們聯絡。</p>`,
     backHome:"← 返回 WeCalendar"
+  },
+  de: {
+    title:"Datenschutzerklärung", updatedLabel:"Zuletzt aktualisiert", date:"12. November 2026",
+    lead:`Diese Datenschutzerklärung erläutert, wie <strong>IanPapa</strong> („der Entwickler", „wir", „uns"), ein unabhängiger Entwickler, Ihre Daten erhebt, verwendet und schützt, wenn Sie die mobile App WeCalendar (der „Dienst") nutzen. Mit der Nutzung des Dienstes erklären Sie sich mit dieser Erklärung einverstanden.`,
+    s1h:"Über diese Erklärung",
+    s1b:`<p>WeCalendar ist eine App für gemeinsame Kalender: Sie können persönliche und Gruppenkalender führen, andere in Gruppen einladen und Termine in Echtzeit synchronisieren. Die App ist kostenlos und wird durch Werbung finanziert. Diese Erklärung gilt für die WeCalendar-App unter iOS und Android. Sie gilt nicht für Dienste Dritter mit eigenen Datenschutzerklärungen (siehe Abschnitte 5 und 6).</p>`,
+    s2h:"Welche Daten wir erheben",
+    s2b:`<p>Wir erheben nur, was für den Betrieb des Dienstes nötig ist:</p>
+      <ul>
+        <li><strong>Kontodaten.</strong> Wenn Sie sich mit Google oder Apple anmelden, erhalten wir eine eindeutige Kontokennung und grundlegende Profilangaben wie Ihren Namen (oder Spitznamen) und Ihre E-Mail-Adresse. Ihr Google- oder Apple-Passwort erhalten wir nicht.</li>
+        <li><strong>Von Ihnen erstellte Inhalte.</strong> Kalender, Termine (Titel, Datum und Uhrzeit, Ort, Notizen, Farbe, Erinnerungen, Wiederholung), Jahrestage, von Ihnen erstellte oder beigetretene Gruppen, Gruppenmitgliedschaften und Einladungscodes.</li>
+        <li><strong>Benachrichtigungstoken.</strong> Ein Push-Token für Ihr Gerät, um Erinnerungen und Aktualisierungen zuzustellen. Benachrichtigungen können Sie in den Geräteeinstellungen deaktivieren.</li>
+        <li><strong>Werbedaten.</strong> Da die App werbefinanziert ist, erheben unsere Werbepartner beim Anzeigen von Werbung eine Werbe-ID des Geräts und zugehörige Daten — siehe Abschnitt 6.</li>
+        <li><strong>Nutzungs- und Diagnosedaten.</strong> Über Firebase Analytics und Firebase Crashlytics (Google) erheben wir Nutzungsereignisse der App, Geräte- und Betriebssysteminformationen, eine Gerätekennung, den ungefähren (IP-basierten) Standort und Absturzberichte — um die Nutzung zu verstehen und die Stabilität zu verbessern.</li>
+        <li><strong>Technische Daten.</strong> Grundlegende Diagnose- und Betriebsdaten unseres Infrastrukturanbieters (z. B. Zeitstempel und Fehlerprotokolle), damit der Dienst zuverlässig und sicher bleibt.</li>
+      </ul>
+      <p>Wir erheben <strong>keine</strong> Kontakte, Fotos, genauen (GPS-)Standortdaten oder Zahlungsinformationen. WeCalendar ist werbefinanziert; welche Daten unsere Werbepartner erheben und welche Wahlmöglichkeiten Sie haben, lesen Sie in Abschnitt 6.</p>`,
+    s3h:"Wie wir Ihre Daten verwenden",
+    s3b:`<p>Wir verwenden Ihre Daten, um:</p>
+      <ul>
+        <li>Ihre Kalender und Termine bereitzustellen und zwischen Ihren Geräten und Gruppenmitgliedern zu synchronisieren;</li>
+        <li>Gruppenfunktionen wie Einladungen, Mitgliedschaften und Berechtigungen zu ermöglichen;</li>
+        <li>Erinnerungen zu senden und Gruppenmitglieder über Änderungen zu informieren;</li>
+        <li>Werbung anzuzeigen, die WeCalendar kostenlos hält (siehe Abschnitt 6);</li>
+        <li>die Sicherheit zu gewährleisten, Missbrauch zu verhindern und Probleme zu beheben;</li>
+        <li>gesetzliche Pflichten zu erfüllen.</li>
+      </ul>
+      <p>Wir verkaufen die von Ihnen erstellten Kalender und Termine nicht. Damit WeCalendar kostenlos bleibt, zeigen wir Werbung; unsere Werbepartner können dabei Gerätekennungen wie in Abschnitt 6 beschrieben verarbeiten. Personalisierter Werbung können Sie jederzeit widersprechen.</p>`,
+    s4h:"Teilen in Gruppen und mit anderen",
+    s4b:`<p><strong>Innerhalb einer Gruppe.</strong> Wenn Sie einen Gruppenkalender erstellen oder ihm beitreten, sind die Termine dieses Kalenders und Ihr Anzeigename für die anderen Mitglieder der Gruppe sichtbar. Wenn Sie einen Termin erstellen, den Mitglieder bearbeiten dürfen, können andere Mitglieder ihn ändern.</p>
+      <p><strong>Wir geben die von Ihnen erstellten Inhalte nicht an Dritte weiter</strong>, außer: (a) an die Dienstleister, die unsere Infrastruktur betreiben (Abschnitt 5); (b) an unsere Werbepartner, die die in Abschnitt 6 beschriebenen Daten erheben; und (c) soweit gesetzlich vorgeschrieben oder zum Schutz der Rechte, der Sicherheit und des Schutzes unserer Nutzer oder des Dienstes.</p>`,
+    s5h:"Dienstleister, die wir nutzen",
+    s5b:`<p>Für die Kernfunktionen nutzen wir <strong>Google Firebase</strong> (Google LLC): Firebase Authentication (Anmeldung), Cloud Firestore (Speicherung Ihrer Kalender und Termine), Cloud Functions, Cloud Messaging (Benachrichtigungen), Firebase Analytics (Nutzungsanalyse) und Firebase Crashlytics (Absturzdiagnose). Zur Anmeldung nutzen wir außerdem <strong>Mit Apple anmelden</strong> und <strong>Google Sign-In</strong>. Diese Anbieter verarbeiten Ihre Daten in unserem Auftrag nach ihren eigenen Bedingungen:</p>
+      <ul>
+        <li>Datenschutzerklärung von Google — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+        <li>Firebase: Daten und Datenschutz — <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
+        <li>Datenschutzrichtlinie von Apple — <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a></li>
+      </ul>`,
+    s6h:"Werbung",
+    s6b:`<p>WeCalendar ist kostenlos und wird durch Werbung finanziert. Als Plattform für Werbevermittlung nutzen wir <strong>LevelPlay</strong> von Unity (Unity Technologies / ironSource), die mit Werbenetzwerken Dritter zusammenarbeitet, um Werbung in der App anzuzeigen.</p>
+      <p>Um Werbung anzuzeigen und zu messen, können diese Werbepartner Folgendes erheben und verarbeiten: eine <strong>Werbe-ID des Geräts</strong> (z. B. die Google-Werbe-ID oder Apples IDFA), Ihre IP-Adresse und den daraus abgeleiteten ungefähren (nicht genauen) Standort, Geräte- und App-Informationen sowie Ihre Interaktionen mit Werbung. Je nach Ihren Einstellungen kann Werbung <strong>personalisiert</strong> sein.</p>
+      <p><strong>Ihre Wahlmöglichkeiten:</strong></p>
+      <ul>
+        <li><strong>Android:</strong> Setzen Sie Ihre Werbe-ID zurück oder löschen Sie sie und widersprechen Sie personalisierter Werbung unter Einstellungen → Datenschutz / Werbung.</li>
+        <li><strong>iOS:</strong> Bevor Ihre Kennung für Tracking verwendet wird, bitten wir über Apples App Tracking Transparency um Ihre Erlaubnis; Sie können dies jederzeit unter Einstellungen → Datenschutz &amp; Sicherheit → Tracking ändern.</li>
+      </ul>
+      <p>Die Werbepartner handeln für die zu Werbezwecken erhobenen Daten als eigenständige Verantwortliche. Einzelheiten finden Sie in der Datenschutzerklärung von Unity — <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener">unity.com/legal/privacy-policy</a>.</p>`,
+    s7h:"Speicherort Ihrer Daten und Sicherheit",
+    s7b:`<p>Ihre Daten werden auf Servern von Google Firebase / Google Cloud gespeichert und können in anderen Ländern als Ihrem eigenen verarbeitet werden. Wir stützen uns auf die Sicherheitsmaßnahmen unserer Anbieter, einschließlich Verschlüsselung bei der Übertragung, und beschränken den Zugriff auf Ihre Daten. Keine Übertragungs- oder Speichermethode ist zu 100 % sicher, doch wir ergreifen angemessene Maßnahmen zum Schutz Ihrer Daten.</p>`,
+    s8h:"Speicherdauer und Löschung",
+    s8b:`<p>Wir speichern Ihre Daten, solange Ihr Konto aktiv ist. Sie können <strong>Ihr Konto jederzeit in der App löschen</strong> (Profil → Konto löschen).</p>
+      <p>Wenn Sie Ihr Konto löschen, werden Ihre persönlichen Kontodaten entfernt. <strong>Gruppen, die Ihnen gehören, und alle darin enthaltenen Termine werden ebenfalls gelöscht und können nicht wiederhergestellt werden.</strong> Inhalte in Gruppen, die anderen gehören, können in diesen Gruppen verbleiben. Sicherungen und Protokolle können für begrenzte Zeit bestehen bleiben, bevor sie überschrieben werden.</p>`,
+    s9h:"Ihre Rechte und Wahlmöglichkeiten",
+    s9b:`<p>Je nach Wohnort haben Sie möglicherweise das Recht, auf Ihre personenbezogenen Daten zuzugreifen, sie zu berichtigen, zu exportieren oder zu löschen sowie bestimmten Verarbeitungen zu widersprechen oder sie einschränken zu lassen. Die meisten Daten können Sie direkt in der App einsehen und bearbeiten und durch Löschen Ihres Kontos vollständig löschen. Für andere Anliegen kontaktieren Sie uns (Abschnitt 12).</p>`,
+    s10h:"Datenschutz bei Kindern",
+    s10b:`<p>WeCalendar richtet sich nicht an Kinder unter 13 Jahren (oder unter dem in Ihrem Land geltenden Mindestalter), und wir erheben wissentlich keine personenbezogenen Daten von ihnen. Wenn Sie glauben, dass uns ein Kind personenbezogene Daten übermittelt hat, kontaktieren Sie uns bitte; wir werden sie löschen.</p>`,
+    s11h:"Änderungen dieser Erklärung",
+    s11b:`<p>Wir können diese Erklärung von Zeit zu Zeit aktualisieren. In diesem Fall ändern wir oben das Datum „Zuletzt aktualisiert" und informieren Sie gegebenenfalls in der App. Wenn Sie den Dienst nach Inkrafttreten der Änderungen weiter nutzen, akzeptieren Sie die aktualisierte Erklärung.</p>`,
+    s12h:"Kontakt",
+    s12b:`<p>Bei Fragen zu dieser Datenschutzerklärung oder zu Ihren Daten kontaktieren Sie uns unter <a href="mailto:${C}">${C}</a>.</p>`,
+    backHome:"← Zurück zu WeCalendar"
+  },
+  fr: {
+    title:"Politique de confidentialité", updatedLabel:"Dernière mise à jour", date:"12 novembre 2026",
+    lead:`La présente politique de confidentialité explique comment <strong>IanPapa</strong> (« le développeur », « nous »), développeur indépendant, collecte, utilise et protège vos informations lorsque vous utilisez l'application mobile WeCalendar (le « Service »). En utilisant le Service, vous acceptez cette politique.`,
+    s1h:"À propos de cette politique",
+    s1b:`<p>WeCalendar est une application de calendrier partagé qui vous permet de tenir des calendriers personnels et de groupe, d'inviter d'autres personnes dans des groupes et de synchroniser vos plans en temps réel. L'application est gratuite et financée par la publicité. Cette politique s'applique à l'application WeCalendar sur iOS et Android. Elle ne couvre pas les services tiers qui disposent de leur propre politique de confidentialité (voir les sections 5 et 6).</p>`,
+    s2h:"Informations que nous collectons",
+    s2b:`<p>Nous ne collectons que ce qui est nécessaire au fonctionnement du Service :</p>
+      <ul>
+        <li><strong>Informations de compte.</strong> Lorsque vous vous connectez avec Google ou Apple, nous recevons un identifiant de compte unique et des informations de profil de base, comme votre nom (ou pseudonyme) et votre adresse e-mail. Nous ne recevons pas votre mot de passe Google ou Apple.</li>
+        <li><strong>Contenu que vous créez.</strong> Calendriers, événements (titre, date et heure, lieu, notes, couleur, rappels, récurrence), anniversaires, groupes que vous créez ou rejoignez, appartenance aux groupes et codes d'invitation.</li>
+        <li><strong>Jeton de notification.</strong> Un jeton de notification push pour votre appareil, utilisé pour envoyer les rappels et les mises à jour. Vous pouvez désactiver les notifications dans les réglages de votre appareil.</li>
+        <li><strong>Données publicitaires.</strong> L'application étant financée par la publicité, nos partenaires publicitaires collectent un identifiant publicitaire de l'appareil et des données associées lorsque des annonces s'affichent — voir la section 6.</li>
+        <li><strong>Données d'utilisation et de diagnostic.</strong> Via Firebase Analytics et Firebase Crashlytics (Google), nous collectons les événements d'utilisation de l'application, des informations sur l'appareil et le système, un identifiant d'appareil, une localisation approximative (basée sur l'IP) et des rapports de plantage — afin de comprendre l'utilisation et d'améliorer la stabilité.</li>
+        <li><strong>Données techniques.</strong> Données de diagnostic et de fonctionnement de base générées par notre fournisseur d'infrastructure (par exemple horodatages et journaux d'erreurs) pour assurer la fiabilité et la sécurité du Service.</li>
+      </ul>
+      <p>Nous ne collectons <strong>pas</strong> vos contacts, vos photos, votre position précise (GPS) ni vos informations de paiement. WeCalendar est financé par la publicité ; consultez la section 6 pour connaître les données collectées par nos partenaires publicitaires et vos choix.</p>`,
+    s3h:"Utilisation de vos informations",
+    s3b:`<p>Nous utilisons vos informations pour :</p>
+      <ul>
+        <li>fournir et synchroniser vos calendriers et événements entre vos appareils et les membres de vos groupes ;</li>
+        <li>permettre les fonctions de groupe telles que les invitations, l'appartenance et les autorisations ;</li>
+        <li>envoyer des rappels et informer les membres du groupe des modifications ;</li>
+        <li>afficher la publicité qui permet à WeCalendar de rester gratuit (voir la section 6) ;</li>
+        <li>assurer la sécurité, prévenir les abus et résoudre les problèmes ;</li>
+        <li>respecter nos obligations légales.</li>
+      </ul>
+      <p>Nous ne vendons pas les calendriers et événements que vous créez. Pour que WeCalendar reste gratuit, nous affichons des publicités, et nos partenaires publicitaires peuvent traiter des identifiants d'appareil comme décrit à la section 6 ; vous pouvez refuser la publicité personnalisée à tout moment.</p>`,
+    s4h:"Partage au sein des groupes et avec des tiers",
+    s4b:`<p><strong>Au sein d'un groupe.</strong> Lorsque vous créez ou rejoignez un calendrier de groupe, les événements de ce calendrier et votre nom d'affichage sont visibles par les autres membres du groupe. Si vous créez un événement modifiable par les membres, les autres membres peuvent le modifier.</p>
+      <p><strong>Nous ne partageons pas le contenu que vous créez avec des tiers</strong>, sauf : (a) avec les prestataires qui exploitent notre infrastructure (section 5) ; (b) avec nos partenaires publicitaires, qui collectent les données décrites à la section 6 ; et (c) lorsque la loi l'exige, ou pour protéger les droits, la sûreté et la sécurité de nos utilisateurs ou du Service.</p>`,
+    s5h:"Prestataires sur lesquels nous nous appuyons",
+    s5b:`<p>Nous utilisons <strong>Google Firebase</strong> (Google LLC) pour les fonctions essentielles : Firebase Authentication (connexion), Cloud Firestore (stockage de vos calendriers et événements), Cloud Functions, Cloud Messaging (notifications), Firebase Analytics (statistiques d'utilisation) et Firebase Crashlytics (diagnostic des plantages). Nous utilisons également <strong>Se connecter avec Apple</strong> et <strong>Google Sign-In</strong> pour l'authentification. Ces prestataires traitent vos données pour notre compte selon leurs propres conditions :</p>
+      <ul>
+        <li>Règles de confidentialité de Google — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+        <li>Firebase : données et confidentialité — <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
+        <li>Politique de confidentialité d'Apple — <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a></li>
+      </ul>`,
+    s6h:"Publicité",
+    s6b:`<p>WeCalendar est gratuit et financé par la publicité. Nous utilisons <strong>LevelPlay</strong> d'Unity (Unity Technologies / ironSource) comme plateforme de médiation publicitaire, qui travaille avec des réseaux publicitaires tiers pour afficher des annonces dans l'application.</p>
+      <p>Pour afficher et mesurer les annonces, ces partenaires publicitaires peuvent collecter et traiter : un <strong>identifiant publicitaire de l'appareil</strong> (comme l'identifiant publicitaire Google ou l'IDFA d'Apple), votre adresse IP et la localisation approximative (non précise) qui en est déduite, des informations sur l'appareil et l'application, ainsi que vos interactions avec les annonces. Selon vos réglages, les annonces peuvent être <strong>personnalisées</strong>.</p>
+      <p><strong>Vos choix :</strong></p>
+      <ul>
+        <li><strong>Android :</strong> réinitialisez ou supprimez votre identifiant publicitaire et refusez la publicité personnalisée dans Paramètres → Confidentialité / Annonces.</li>
+        <li><strong>iOS :</strong> nous vous demandons votre autorisation via la Transparence du suivi des apps d'Apple avant que votre identifiant soit utilisé pour le suivi ; vous pouvez modifier ce choix à tout moment dans Réglages → Confidentialité et sécurité → Suivi.</li>
+      </ul>
+      <p>Les partenaires publicitaires agissent en tant que responsables de traitement indépendants pour les données qu'ils collectent à des fins publicitaires. Pour plus de détails, consultez la politique de confidentialité d'Unity — <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener">unity.com/legal/privacy-policy</a>.</p>`,
+    s7h:"Lieu de stockage des données et sécurité",
+    s7b:`<p>Vos données sont stockées sur les serveurs de Google Firebase / Google Cloud et peuvent être traitées dans d'autres pays que le vôtre. Nous nous appuyons sur les mesures de sécurité de nos prestataires, notamment le chiffrement en transit, et nous limitons l'accès à vos données. Aucune méthode de transmission ou de stockage n'est sûre à 100 %, mais nous prenons des mesures raisonnables pour protéger vos informations.</p>`,
+    s8h:"Conservation et suppression des données",
+    s8b:`<p>Nous conservons vos informations tant que votre compte est actif. Vous pouvez <strong>supprimer votre compte à tout moment depuis l'application</strong> (Profil → Supprimer le compte).</p>
+      <p>Lorsque vous supprimez votre compte, les données personnelles de votre compte sont effacées. <strong>Les groupes dont vous êtes propriétaire, ainsi que tous leurs événements, sont également supprimés et ne peuvent pas être récupérés.</strong> Le contenu des groupes appartenant à d'autres personnes peut rester dans ces groupes. Les sauvegardes et journaux peuvent subsister pendant une durée limitée avant d'être écrasés.</p>`,
+    s9h:"Vos droits et vos choix",
+    s9b:`<p>Selon votre lieu de résidence, vous pouvez avoir le droit d'accéder à vos données personnelles, de les rectifier, de les exporter ou de les supprimer, ainsi que de vous opposer à certains traitements ou d'en demander la limitation. Vous pouvez consulter et modifier la plupart de vos données directement dans l'application, et toutes les supprimer en supprimant votre compte. Pour toute autre demande, contactez-nous (section 12).</p>`,
+    s10h:"Protection des enfants",
+    s10b:`<p>WeCalendar ne s'adresse pas aux enfants de moins de 13 ans (ou de l'âge minimum requis dans votre pays), et nous ne collectons pas sciemment leurs informations personnelles. Si vous pensez qu'un enfant nous a fourni des informations personnelles, contactez-nous et nous les supprimerons.</p>`,
+    s11h:"Modifications de cette politique",
+    s11b:`<p>Nous pouvons mettre à jour cette politique de temps à autre. Dans ce cas, nous modifierons la date de « Dernière mise à jour » ci-dessus et, le cas échéant, vous en informerons dans l'application. Si vous continuez à utiliser le Service après l'entrée en vigueur des modifications, vous acceptez la politique mise à jour.</p>`,
+    s12h:"Nous contacter",
+    s12b:`<p>Pour toute question sur cette politique de confidentialité ou sur vos données, contactez-nous à <a href="mailto:${C}">${C}</a>.</p>`,
+    backHome:"← Retour à WeCalendar"
+  },
+  "pt-BR": {
+    title:"Política de Privacidade", updatedLabel:"Última atualização", date:"12 de novembro de 2026",
+    lead:`Esta Política de Privacidade explica como <strong>IanPapa</strong> ("o desenvolvedor", "nós"), um desenvolvedor independente, coleta, usa e protege suas informações quando você usa o app WeCalendar (o "Serviço"). Ao usar o Serviço, você concorda com esta política.`,
+    s1h:"Sobre esta política",
+    s1b:`<p>O WeCalendar é um app de calendário compartilhado que permite manter calendários pessoais e de grupo, convidar outras pessoas para grupos e sincronizar planos em tempo real. O app é gratuito e mantido por publicidade. Esta política se aplica ao app WeCalendar para iOS e Android. Ela não abrange serviços de terceiros que têm suas próprias políticas de privacidade (veja as Seções 5 e 6).</p>`,
+    s2h:"Informações que coletamos",
+    s2b:`<p>Coletamos apenas o necessário para operar o Serviço:</p>
+      <ul>
+        <li><strong>Informações da conta.</strong> Quando você entra com Google ou Apple, recebemos um identificador de conta exclusivo e dados básicos de perfil, como seu nome (ou apelido) e endereço de e-mail. Não recebemos sua senha do Google ou da Apple.</li>
+        <li><strong>Conteúdo que você cria.</strong> Calendários, eventos (título, data e hora, local, notas, cor, lembretes, repetição), datas comemorativas, grupos que você cria ou dos quais participa, participação em grupos e códigos de convite.</li>
+        <li><strong>Token de notificação.</strong> Um token de notificação push do seu dispositivo, usado para entregar lembretes e atualizações. Você pode desativar as notificações nos ajustes do dispositivo.</li>
+        <li><strong>Dados de publicidade.</strong> Como o app é mantido por publicidade, nossos parceiros de anúncios coletam um identificador de publicidade do dispositivo e dados relacionados quando anúncios são exibidos — veja a Seção 6.</li>
+        <li><strong>Dados de uso e diagnóstico.</strong> Por meio do Firebase Analytics e do Firebase Crashlytics (Google), coletamos eventos de uso do app, informações do dispositivo e do sistema, um identificador do dispositivo, localização aproximada (baseada no IP) e relatórios de falhas — para entender o uso e melhorar a estabilidade.</li>
+        <li><strong>Dados técnicos.</strong> Dados básicos de diagnóstico e operação gerados pelo nosso provedor de infraestrutura (por exemplo, registros de data e hora e logs de erros) para manter o Serviço confiável e seguro.</li>
+      </ul>
+      <p><strong>Não</strong> coletamos seus contatos, fotos, localização precisa (GPS) nem informações de pagamento. O WeCalendar é mantido por publicidade; veja na Seção 6 os dados que nossos parceiros de anúncios coletam e as suas opções.</p>`,
+    s3h:"Como usamos suas informações",
+    s3b:`<p>Usamos suas informações para:</p>
+      <ul>
+        <li>fornecer e sincronizar seus calendários e eventos entre seus dispositivos e os membros dos grupos;</li>
+        <li>permitir recursos de grupo, como convites, participação e permissões;</li>
+        <li>enviar lembretes e avisar os membros do grupo sobre alterações;</li>
+        <li>exibir a publicidade que mantém o WeCalendar gratuito (veja a Seção 6);</li>
+        <li>manter a segurança, evitar abusos e solucionar problemas;</li>
+        <li>cumprir obrigações legais.</li>
+      </ul>
+      <p>Não vendemos os calendários e eventos que você cria. Para manter o WeCalendar gratuito, exibimos anúncios, e nossos parceiros de anúncios podem tratar identificadores do dispositivo conforme descrito na Seção 6; você pode recusar anúncios personalizados a qualquer momento.</p>`,
+    s4h:"Compartilhamento em grupos e com terceiros",
+    s4b:`<p><strong>Dentro de um grupo.</strong> Quando você cria ou entra em um calendário de grupo, os eventos desse calendário e seu nome de exibição ficam visíveis para os outros membros do grupo. Se você criar um evento que permite edição pelos membros, outros membros poderão editá-lo.</p>
+      <p><strong>Não compartilhamos o conteúdo que você cria com terceiros</strong>, exceto: (a) com os prestadores de serviço que operam nossa infraestrutura (Seção 5); (b) com nossos parceiros de anúncios, que coletam os dados descritos na Seção 6; e (c) quando exigido por lei ou para proteger os direitos, a segurança e a proteção de nossos usuários ou do Serviço.</p>`,
+    s5h:"Prestadores de serviço que utilizamos",
+    s5b:`<p>Usamos o <strong>Google Firebase</strong> (Google LLC) para as funções principais: Firebase Authentication (login), Cloud Firestore (armazenamento dos seus calendários e eventos), Cloud Functions, Cloud Messaging (notificações), Firebase Analytics (análise de uso) e Firebase Crashlytics (diagnóstico de falhas). Também usamos <strong>Iniciar sessão com a Apple</strong> e <strong>Google Sign-In</strong> para autenticação. Esses prestadores tratam seus dados em nosso nome, de acordo com seus próprios termos:</p>
+      <ul>
+        <li>Política de Privacidade do Google — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+        <li>Firebase: dados e privacidade — <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
+        <li>Política de Privacidade da Apple — <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a></li>
+      </ul>`,
+    s6h:"Publicidade",
+    s6b:`<p>O WeCalendar é gratuito e mantido por publicidade. Usamos o <strong>LevelPlay</strong> da Unity (Unity Technologies / ironSource) como plataforma de mediação de anúncios, que trabalha com redes de anúncios de terceiros para exibir anúncios no app.</p>
+      <p>Para exibir e medir anúncios, esses parceiros podem coletar e tratar: um <strong>identificador de publicidade do dispositivo</strong> (como o ID de publicidade do Google ou o IDFA da Apple), seu endereço IP e a localização aproximada (não precisa) derivada dele, informações do dispositivo e do app e suas interações com anúncios. Dependendo dos seus ajustes, os anúncios podem ser <strong>personalizados</strong>.</p>
+      <p><strong>Suas opções:</strong></p>
+      <ul>
+        <li><strong>Android:</strong> redefina ou exclua seu ID de publicidade e recuse anúncios personalizados em Configurações → Privacidade / Anúncios.</li>
+        <li><strong>iOS:</strong> pedimos sua permissão pela Transparência de Rastreamento de Apps da Apple antes de usar seu identificador para rastreamento; você pode alterar isso a qualquer momento em Ajustes → Privacidade e Segurança → Rastreamento.</li>
+      </ul>
+      <p>Os parceiros de anúncios atuam como controladores independentes dos dados que coletam para publicidade. Para mais detalhes, consulte a política de privacidade da Unity — <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener">unity.com/legal/privacy-policy</a>.</p>`,
+    s7h:"Onde seus dados são armazenados e segurança",
+    s7b:`<p>Seus dados são armazenados em servidores do Google Firebase / Google Cloud e podem ser tratados em outros países além do seu. Contamos com as medidas de segurança dos nossos prestadores, incluindo criptografia em trânsito, e restringimos o acesso aos seus dados. Nenhum método de transmissão ou armazenamento é 100% seguro, mas adotamos medidas razoáveis para proteger suas informações.</p>`,
+    s8h:"Retenção e exclusão de dados",
+    s8b:`<p>Mantemos suas informações enquanto sua conta estiver ativa. Você pode <strong>excluir sua conta a qualquer momento pelo app</strong> (Perfil → Excluir conta).</p>
+      <p>Ao excluir sua conta, os dados pessoais da conta são removidos. <strong>Os grupos dos quais você é proprietário, e todos os eventos neles, também são excluídos e não podem ser recuperados.</strong> O conteúdo em grupos de outras pessoas pode permanecer nesses grupos. Backups e logs podem persistir por um período limitado antes de serem sobrescritos.</p>`,
+    s9h:"Seus direitos e opções",
+    s9b:`<p>Dependendo de onde você mora, você pode ter o direito de acessar, corrigir, exportar ou excluir suas informações pessoais e de se opor a determinados tratamentos ou restringi-los. Você pode ver e editar a maior parte dos seus dados diretamente no app e excluir todos eles excluindo sua conta. Para qualquer outra solicitação, entre em contato conosco (Seção 12).</p>`,
+    s10h:"Privacidade de crianças",
+    s10b:`<p>O WeCalendar não se destina a crianças menores de 13 anos (ou da idade mínima exigida no seu país), e não coletamos intencionalmente informações pessoais delas. Se você acredita que uma criança nos forneceu informações pessoais, entre em contato conosco e as excluiremos.</p>`,
+    s11h:"Alterações nesta política",
+    s11b:`<p>Podemos atualizar esta política periodicamente. Quando isso acontecer, alteraremos a data de "Última atualização" acima e, quando apropriado, avisaremos no app. Ao continuar usando o Serviço após as alterações entrarem em vigor, você aceita a política atualizada.</p>`,
+    s12h:"Fale conosco",
+    s12b:`<p>Se tiver dúvidas sobre esta Política de Privacidade ou sobre seus dados, entre em contato pelo e-mail <a href="mailto:${C}">${C}</a>.</p>`,
+    backHome:"← Voltar ao WeCalendar"
   }
 };
-const HTML_LANG={en:"en",ko:"ko",ja:"ja",zh:"zh-Hans","zh-Hant-TW":"zh-Hant-TW","zh-Hant-HK":"zh-Hant-HK"};
+const HTML_LANG={en:"en",ko:"ko",ja:"ja",zh:"zh-Hans","zh-Hant-TW":"zh-Hant-TW","zh-Hant-HK":"zh-Hant-HK", de:"de", fr:"fr", "pt-BR":"pt-BR"};
 function applyLang(code){
   const d=I18N[code]||I18N.en;
   document.documentElement.setAttribute("lang",HTML_LANG[code]||"en");
@@ -469,6 +655,9 @@ function initLang(){
     else if(n==="zh-TW"||(n.toLowerCase().includes("hant")&&n.toLowerCase().includes("tw")))code="zh-Hant-TW";
     else if(n==="zh-HK"||n.toLowerCase().includes("hk"))code="zh-Hant-HK";
     else if(n.startsWith("zh"))code="zh";
+    else if(n.startsWith("de"))code="de";
+    else if(n.startsWith("fr"))code="fr";
+    else if(n.startsWith("pt"))code="pt-BR";
     else code="en";
   }
   applyLang(code);
